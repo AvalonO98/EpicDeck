@@ -81,11 +81,18 @@ export function SetupScreen({ onDone }: { onDone: () => void }) {
             onChange={(e) => setChoice(e.data)}
           />
           <div style={{ marginTop: "14px" }}>
+            <div style={{ fontSize: "0.85em", opacity: 0.6, marginBottom: "8px" }}>
+              {t("自定义路径（可选）")}
+            </div>
             <TextField
               value={custom}
               onChange={(e: any) => setCustom(e.target.value)}
-              label={t("自定义路径（可选，例如 /run/media/deck/MySD/EpicGames）")}
             />
+            {/* 示例不能放进 TextField 的 label：Steam 会把 label 转大写，
+                /run/media/... 会显示成 /RUN/MEDIA/...，而 Linux 路径大小写敏感（审计 V6）。 */}
+            <div style={{ fontSize: "0.78em", opacity: 0.45, marginTop: "6px" }}>
+              {t("例如 /run/media/deck/MySD/EpicGames")}
+            </div>
           </div>
           {note ? (
             <div style={{ color: COLOR.danger, fontSize: "0.85em", marginTop: "10px" }}>{note}</div>
