@@ -149,8 +149,12 @@ export const EN_EXTRA: Record<string, string> = {
   "已保存，但 Steam 快捷方式未更新": "Saved, but the Steam shortcut was not updated",
   "来自 Legendary 配置（改这里会改为插件接管）":
     "From Legendary's config (editing here hands control to the plugin)",
-  "追加在 legendary launch 之后，如 -windowed；留空即不添加":
-    "Appended after legendary launch, e.g. -windowed; leave empty for none",
+  "写入 Steam 属性 → 启动选项，游戏模式里能直接看到和修改；如 -windowed，留空即清空":
+    "Written to Steam → Properties → Launch Options, visible and editable in Game Mode; e.g. -windowed, leave empty to clear",
+  "已保存，已写入 Steam 的启动选项": "Saved into Steam's launch options",
+  "已保存；加入 Steam 后会写入启动选项": "Saved; will be written to launch options once added to Steam",
+  "尚未加入 Steam，只在插件内启动时生效":
+    "Not in Steam yet — only applies when launched from the plugin",
   "开始下载": "Starting download",
   "安装中": "Installing",
   "脚本登录中": "Signing in",

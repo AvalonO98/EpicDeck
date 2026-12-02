@@ -573,6 +573,61 @@ async def run():
     check("launcher script clears a stale marker first",
           'rm -f "$EPICDECK_MARKER"' in script_text, "")
 
+    # -- Steam launch options ------------------------------------------
+    # Per-game arguments moved out of the wrapper into the shortcut's
+    # "Launch Options" box, so these merge rules decide what the game gets.
+    check("args read back after %command%",
+          main.args_from_launch_options("MANGOHUD=1 %command% -windowed") == "-windowed", "")
+    check("a bare box is all arguments",
+          main.args_from_launch_options("-windowed") == "-windowed", "")
+    merged, folded = main.merge_launch_options("MANGOHUD=1 %command% -old", "-new")
+    check("env prefix survives a rewrite",
+          merged == "MANGOHUD=1 %command% -new", merged)
+    check("the rewrite replaces the stale arguments", folded == "-new", folded)
+    merged, _ = main.merge_launch_options("", "-windowed")
+    check("empty box becomes %command% + args", merged == "%command% -windowed", merged)
+    merged, folded = main.merge_launch_options("-legacy", "-new")
+    check("a legacy bare box folds into the arguments",
+          merged == "%command% -legacy -new" and folded == "-legacy -new", merged)
+    check("clearing leaves an empty box", main.merge_launch_options("", "")[0] == "", "")
+    check("merge round-trips through the reader",
+          main.args_from_launch_options(main.merge_launch_options("", "-a -b")[0]) == "-a -b",
+          "")
+
+    # A copy in both the box and the wrapper would pass every flag twice.
+    plugin._store_launch_args("rc90", "-windowed --epicportal")
+    original_legendary = plugin.legendary
+    plugin.legendary = _ExeLegendary()
+    try:
+        script_text = open(plugin._write_launcher_script("rc90"), encoding="utf-8").read()
+    finally:
+        plugin.legendary = original_legendary
+        plugin._store_launch_args("rc90", "")
+    check("wrapper no longer embeds the arguments", "--epicportal" not in script_text, "")
+    check("wrapper still forwards Steam launch options", '"$@"' in script_text, "")
+
+    # `set_launch_options` is the only thing that writes to the user's
+    # shortcuts.vdf from the arguments UI, so it must touch exactly one field
+    # and preserve everything else (appid is what grid art and compatdata use).
+    _vdf_dir = tempfile.mkdtemp(prefix="epicdeck-vdf-", dir=os.environ.get("EPICDECK_TMPDIR") or None)
+    _vdf_path = os.path.join(_vdf_dir, "shortcuts.vdf")
+    _steam = main.SteamShortcuts()
+    _steam._shortcuts_path = lambda: _vdf_path
+    _exe = os.path.join(_vdf_dir, "wrapper.sh")
+    with open(_exe, "w", encoding="utf-8") as fh:
+        fh.write("#!/bin/bash\n")
+    _appid = _steam.add_game("vdf-test", _exe, title="VDF Test",
+                             launch_options="%command% -old")
+    _ok = _steam.set_launch_options(_exe, "%command% -new")
+    _entry = _steam.find_by_exe(_exe)
+    check("LaunchOptions is rewritten in place",
+          _ok and _entry is not None and _entry.launch_options == "%command% -new",
+          _entry.launch_options if _entry else "missing")
+    check("rewriting keeps the appid",
+          _entry is not None and _entry.appid == _appid, "")
+    check("a missing shortcut reports False",
+          _steam.set_launch_options(os.path.join(_vdf_dir, "gone.sh"), "-x") is False, "")
+
     print()
     failed = 0
     for name, ok, detail in rows:

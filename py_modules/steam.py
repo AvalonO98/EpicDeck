@@ -629,6 +629,37 @@ class SteamShortcuts:
         return None
 
     @_serialized
+    def set_launch_options(self, exe: str, options: str) -> bool:
+        """Rewrite only the LaunchOptions of the shortcut pointing at `exe`.
+
+        The wrapper path is derived from Legendary's app_name and never
+        changes, which makes it a safer key than AppName (localised, renameable).
+        Returns False when the shortcut is gone — the caller only needs to know
+        whether the value landed somewhere the user can see it.
+
+        Only this one field is touched: Steam itself, cloud sync or the user may
+        own every other key in the node, and `add_game` is not safe to call
+        here (it would renumber a missing entry).
+        """
+        path = self._shortcuts_path()
+        target = os.path.realpath(_unquote(exe)) if exe else ""
+        if not path or not target:
+            return False
+        data = self._load_tree(path)
+        shortcuts = data.get("shortcuts") or {}
+        for node in shortcuts.values():
+            if not isinstance(node, dict):
+                continue
+            if os.path.realpath(_unquote(node.get("Exe"))) != target:
+                continue
+            if str(node.get("LaunchOptions") or "") == options:
+                return True
+            node["LaunchOptions"] = options
+            self._save_tree(path, data)
+            return True
+        return False
+
+    @_serialized
     def remove_by_exe(self, exe: str) -> bool:
         target = os.path.realpath(_unquote(exe)) if exe else ""
         if not target:

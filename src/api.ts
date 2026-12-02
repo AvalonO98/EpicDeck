@@ -144,13 +144,18 @@ export const getGameSize = callable<
   { ok: boolean; download?: number; disk?: number; error?: string }
 >("get_game_size");
 
+/**
+ * `in_steam` matters to the UI: the arguments live in the shortcut's Launch
+ * Options box, so a game that was never added to Steam cannot show them
+ * anywhere outside the plugin.
+ */
 export const getLaunchArgs = callable<
   [app_name: string],
-  { ok: boolean; args: string; own: boolean; from_legendary: boolean }
+  { ok: boolean; args: string; own: boolean; in_steam?: boolean; from_legendary: boolean }
 >("get_launch_args");
 export const setLaunchArgs = callable<
   [app_name: string, args: string],
-  { ok: boolean; args?: string; error?: string; warning?: string }
+  { ok: boolean; args?: string; error?: string; warning?: string; in_steam?: boolean }
 >("set_launch_args");
 
 export const installGame = callable<

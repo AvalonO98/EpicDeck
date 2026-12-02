@@ -160,8 +160,9 @@ function DetailBody({
     setInSteam(game.in_steam);
   }, [game.is_installed, game.in_steam]);
 
-  // Launch arguments live in the plugin config; the Steam wrapper script is
-  // rewritten on save so both entry points behave identically.
+  // Launch arguments live in the Steam shortcut's "Launch Options" box (that
+  // is where Game Mode shows them); the plugin keeps a mirror for launches
+  // started from here, and a value edited in Steam wins on read.
   useEffect(() => {
     let cancelled = false;
     setArgsDirty(false);
@@ -169,7 +170,11 @@ function DetailBody({
       if (cancelled || !r.ok) return;
       setArgs(r.args ?? "");
       setArgsNote(
-        r.from_legendary ? t("来自 Legendary 配置（改这里会改为插件接管）") : ""
+        r.from_legendary
+          ? t("来自 Legendary 配置（改这里会改为插件接管）")
+          : r.in_steam === false && (r.args ?? "")
+            ? t("尚未加入 Steam，只在插件内启动时生效")
+            : ""
       );
     });
     return () => {
@@ -200,7 +205,13 @@ function DetailBody({
       setArgsDirty(false);
       if (!r.ok) toaster.toast({ title: t("启动参数保存失败"), body: r.error ?? "" });
       else if (r.warning) toaster.toast({ title: t("已保存，但 Steam 快捷方式未更新"), body: r.warning });
-      else setArgsNote(t("已保存，下次启动生效"));
+      else if (r.args !== undefined && r.args !== args) setArgs(r.args);
+      else
+        setArgsNote(
+          r.in_steam === false
+            ? t("已保存；加入 Steam 后会写入启动选项")
+            : t("已保存，已写入 Steam 的启动选项")
+        );
     }, 900);
     return () => clearTimeout(timer);
   }, [args, argsDirty, game.app_name]);
@@ -617,7 +628,7 @@ function DetailBody({
               }}
             />
             <div style={{ fontSize: "0.78em", opacity: 0.45, marginTop: "6px" }}>
-              {t("追加在 legendary launch 之后，如 -windowed；留空即不添加")}
+              {t("写入 Steam 属性 → 启动选项，游戏模式里能直接看到和修改；如 -windowed，留空即清空")}
             </div>
           </Group>
 

@@ -286,6 +286,47 @@ def _parse_size(value: str, unit: str):
     except (TypeError, ValueError):
         return None
 
+# -- Steam launch options ------------------------------------------------
+# Per-game arguments live in the shortcut's "Launch Options" box, not inside
+# the generated wrapper: that box is the only place Game Mode shows them
+# (Properties -> Launch Options), and keeping them there means the wrapper no
+# longer has to be regenerated for the arguments to change.
+#
+# Two shapes have to be handled:
+#   * `%command%` present — whatever precedes it is a wrapper/env prefix
+#     (`MANGOHUD=1`, `gamemoderun`) and only the tail reaches the game;
+#   * no `%command%` — Steam appends the whole box to the exe, so everything in
+#     it already *is* a game argument.
+
+
+def args_from_launch_options(value: str) -> str:
+    """The game arguments inside a Steam LaunchOptions string."""
+    text = value or ""
+    if "%command%" in text:
+        return text.split("%command%", 1)[1].strip()
+    return text.strip()
+
+
+def merge_launch_options(existing: str, args: str) -> tuple:
+    """Fold `args` into an existing LaunchOptions string.
+
+    Returns `(launch_options, args)`. A box without `%command%` was itself
+    being handed to the game, so it is folded into the arguments once instead
+    of being dropped — that keeps flags the user typed in Steam before this
+    version existed.
+    """
+    existing = (existing or "").strip()
+    args = (args or "").strip()
+    prefix = ""
+    if "%command%" in existing:
+        prefix = existing.split("%command%", 1)[0].strip()
+    elif existing:
+        args = (existing + " " + args).strip()
+    if not prefix and not args:
+        return "", ""
+    body = ("%command% " + args).strip() if args else "%command%"
+    return ("%s %s" % (prefix, body)).strip(), args
+
 
 class Plugin:
     async def _main(self):
@@ -2304,8 +2345,15 @@ class Plugin:
                 }
 
             env = self._game_session_env(appid)
+            # The wrapper only forwards `"$@"`: Steam used to hand it the
+            # launch options, but this path bypasses Steam entirely, so the
+            # arguments have to be put on the command line here.
+            try:
+                game_args = shlex.split(self._own_launch_args(app_name))
+            except ValueError:
+                game_args = []
             proc = await asyncio.create_subprocess_exec(
-                "/bin/bash", script,
+                "/bin/bash", script, *game_args,
                 env=env,
                 cwd=os.path.expanduser("~"),
                 stdin=asyncio.subprocess.DEVNULL,
@@ -2828,7 +2876,11 @@ class Plugin:
         # entry at all (7.17c — happened twice). The game must be launchable
         # even if every cover download fails; the default icon covers that gap.
         written = self.steam.add_game(
-            app_name, exe, title=display, icon=self._steam_icon()
+            app_name, exe, title=display, icon=self._steam_icon(),
+            # The arguments live in the Steam box from now on; this is the
+            # moment a shortcut first gets one (merge keeps any `%command%`
+            # prefix the user already had).
+            launch_options=self._launch_options_for(app_name),
         )
         try:
             art = await self._apply_artwork(app_name, appid)
@@ -3045,12 +3097,13 @@ class Plugin:
           * a POSIX locale derived from Steam's language, because Game Mode
             exports no LANG and Legendary would otherwise launch every game
             in English;
-          * the user's per-game arguments (or the ones Heroic left in
-            Legendary's own config.ini);
           * `--wine <proton wrapper>` for Windows titles, because SteamOS has
             no wine (see py_modules/proton.py);
-          * `"$@"`, so whatever the user types into Steam's "launch options"
-            box is appended to the game command line;
+          * `"$@"`, so whatever sits in Steam's "launch options" box is
+            appended to the game command line. The per-game arguments live in
+            that box (see merge_launch_options) — the script no longer bakes
+            them in, which is what makes them visible and editable in Game
+            Mode and keeps this file free of user data;
           * when `lsfg` is set, the final launch is wrapped in `~/lsfg` so the
             Decky LSFG-VK frame-gen layer kicks in. This must be the
             *outermost* layer (`~/lsfg` -> shim -> legendary -> proton -> game)
@@ -3067,11 +3120,6 @@ class Plugin:
         exe = _posix_path(exe)
 
         locale = steam_posix_locale()
-        extra = self._own_launch_args(app_name)
-        extra_shell = ""
-        if extra:
-            extra_shell = " " + " ".join(shlex.quote(a) for a in shlex.split(extra))
-
         wine_shell = " --wine %s" % shlex.quote(wine) if wine else ""
 
         # Two-stage launch: `legendary launch` returns as soon as the game is
@@ -3148,7 +3196,7 @@ class Plugin:
             # Stale markers from an earlier run would make us trust an exit
             # status that never involved a game, so clear it first.
             '    rm -f "$EPICDECK_MARKER"\n'
-            f'    {lsfg_prefix}"$EPICDECK_PY" "$EPICDECK_SHIM" {helper_shell} --{extra_shell} "$@"\n'
+            f'    {lsfg_prefix}"$EPICDECK_PY" "$EPICDECK_SHIM" {helper_shell} -- "$@"\n'
             '    EPICDECK_RC=$?\n'
             '    # A marker means the shim got a game running: its status is the\n'
             '    # game\'s own and must be passed through untouched (even 90).\n'
@@ -3159,7 +3207,7 @@ class Plugin:
             '  fi\n'
             'done\n'
             f'{lsfg_prefix}exec {shlex.quote(exe)} launch{wine_shell} {shlex.quote(app_name)}'
-            f'{extra_shell} "$@"\n'
+            ' "$@"\n'
         )
         with open(script, "w", encoding="utf-8") as f:
             f.write(content)
@@ -3199,6 +3247,15 @@ class Plugin:
                     app_name, title=entry.app_name, wine=wine,
                     lsfg=self._lsfg_enabled(app_name),
                 )
+                # Upgrade path for shortcuts written before 0.9.6: arguments
+                # used to be baked into the wrapper and the Steam box was
+                # empty. Publish them once; a non-empty box is left alone
+                # because it may be a newer edit made in Game Mode.
+                args = self._own_launch_args(app_name)
+                if args and not (entry.launch_options or "").strip():
+                    merged, _ = merge_launch_options("", args)
+                    if self.steam.set_launch_options(entry.exe, merged):
+                        decky.logger.info("launch options published for %s", app_name)
                 decky.logger.info(
                     "launcher refreshed for %s (proton=%s)", app_name, bool(wine)
                 )
@@ -3255,12 +3312,34 @@ class Plugin:
             return bool(per_game.get(app_name))
         return bool(self.config.get("lsfg_default", False))
 
+    def _steam_entry(self, app_name: str):
+        """This game's shortcut, or None when the user never added it."""
+        try:
+            return self.steam.find_by_exe(self._launcher_script_path(app_name))
+        except Exception as e:  # noqa: BLE001 - vdf parsing must never block the UI
+            decky.logger.warning("shortcut lookup failed for %s: %s", app_name, e)
+            return None
+
+    def _store_launch_args(self, app_name: str, args: str):
+        """Write the plugin's copy (used by plugin-side launches)."""
+        stored = self.config.get("launch_args") or {}
+        if not isinstance(stored, dict):
+            stored = {}
+        value = (args or "").strip()
+        if stored.get(app_name) == value:
+            return
+        stored[app_name] = value
+        self.config.set("launch_args", stored)
+
     def _effective_launch_args(self, app_name: str) -> str:
         """What to show in the UI: our own value, else Legendary's config.ini.
 
         Only `_own_launch_args` is passed on the command line — Legendary
         already applies the args from its own config.ini by itself, and
-        passing them twice would duplicate every flag.
+        passing them twice would duplicate every flag. For the same reason the
+        config.ini value is *not* published into the Steam box: Legendary
+        applies it anyway, and a copy there would hand every flag to the game
+        twice.
         """
         stored = self.config.get("launch_args") or {}
         if isinstance(stored, dict) and app_name in stored:
@@ -3268,12 +3347,51 @@ class Plugin:
         return self._legendary_ini_args(app_name)
 
     async def get_launch_args(self, app_name: str):
+        """Read the arguments back, preferring what Steam actually holds.
+
+        The Steam box is the source of truth once the game has a shortcut: the
+        user may have edited it in Game Mode, and the plugin has no other way
+        to notice. A non-empty box therefore wins and is copied into the
+        plugin; an empty box means "shortcut predates 0.9.6", so ours is
+        published into it instead.
+        """
+        entry = self._steam_entry(app_name)
+        if entry is not None:
+            options = entry.launch_options or ""
+            args = args_from_launch_options(options)
+            if args:
+                if args != self._own_launch_args(app_name):
+                    try:
+                        self._store_launch_args(app_name, args)
+                    except OSError as e:
+                        decky.logger.warning("launch args not persisted: %s", e)
+                return {
+                    "ok": True, "args": args, "own": True,
+                    "in_steam": True, "from_legendary": False,
+                }
+            own = self._own_launch_args(app_name)
+            if own:
+                merged, _ = merge_launch_options(options, own)
+                try:
+                    self.steam.set_launch_options(entry.exe, merged)
+                except Exception as e:  # noqa: BLE001
+                    decky.logger.warning("launch options publish failed: %s", e)
+                return {
+                    "ok": True, "args": own, "own": True,
+                    "in_steam": True, "from_legendary": False,
+                }
+            return {
+                "ok": True, "args": "", "own": False,
+                "in_steam": True, "from_legendary": False,
+            }
+
         stored = self.config.get("launch_args") or {}
         has_own = isinstance(stored, dict) and app_name in stored
         return {
             "ok": True,
             "args": self._effective_launch_args(app_name),
             "own": has_own,
+            "in_steam": False,
             "from_legendary": not has_own and bool(self._legendary_ini_args(app_name)),
         }
 
@@ -3285,73 +3403,47 @@ class Plugin:
             shlex.split(args or "")
         except ValueError as e:
             return {"ok": False, "error": "启动参数引号不匹配: %s" % e}
-        stored = self.config.get("launch_args") or {}
-        if not isinstance(stored, dict):
-            stored = {}
-        stored[app_name] = (args or "").strip()
+        value = (args or "").strip()
         try:
-            self.config.set("launch_args", stored)
+            self._store_launch_args(app_name, value)
         except OSError as e:
             return {"ok": False, "error": "保存失败: %s" % e}
 
-        # Keep the Steam wrapper in sync so the next launch uses the new args.
+        entry = self._steam_entry(app_name)
+        if entry is None:
+            # Not in Steam yet: the arguments only apply to launches started
+            # from the plugin until the shortcut exists. `_add_to_steam`
+            # publishes them when it runs.
+            return {"ok": True, "args": value, "in_steam": False}
+
+        options = entry.launch_options or ""
+        merged, folded = merge_launch_options(options, value)
+        if folded != value:
+            # The old box had no `%command%`, so Steam was handing it to the
+            # game verbatim: keep those flags by folding them into ours.
+            value = folded
+            try:
+                self._store_launch_args(app_name, value)
+            except OSError as e:
+                decky.logger.warning("launch args not persisted: %s", e)
         try:
-            await self._ensure_launcher_script(app_name)
-        except Exception as e:
-            decky.logger.warning("launcher rewrite failed for %s: %s", app_name, e)
-            return {"ok": True, "args": stored[app_name], "warning": str(e)}
-        return {"ok": True, "args": stored[app_name]}
+            landed = self.steam.set_launch_options(entry.exe, merged)
+        except Exception as e:  # noqa: BLE001
+            decky.logger.warning("launch options write failed for %s: %s", app_name, e)
+            return {"ok": True, "args": value, "in_steam": True, "warning": str(e)}
+        if not landed:
+            return {
+                "ok": True, "args": value, "in_steam": False,
+                "warning": "Steam 快捷方式已不存在（可能被手动删除）",
+            }
+        return {"ok": True, "args": value, "in_steam": True}
 
-    async def get_lsfg(self, app_name: str = ""):
-        """LSFG-VK frame-gen state: global default + per-game override."""
-        per_game = self.config.get("lsfg") or {}
-        has_own = isinstance(per_game, dict) and app_name in per_game
-        # Whether `~/lsfg` exists on this machine at all (the Decky LSFG-VK
-        # plugin creates it); the frontend hides the toggle when it is absent.
-        lsfg_available = os.path.isfile(os.path.expanduser("~/lsfg"))
-        return {
-            "ok": True,
-            "available": lsfg_available,
-            "default": bool(self.config.get("lsfg_default", False)),
-            "enabled": self._lsfg_enabled(app_name) if app_name else False,
-            "own": has_own,
-        }
-
-    async def set_lsfg(self, app_name: str, enabled: bool):
-        """Set the per-game LSFG override (empty app_name = the global default)."""
-        if not app_name:
-            self.config.set("lsfg_default", bool(enabled))
-        else:
-            per_game = self.config.get("lsfg") or {}
-            if not isinstance(per_game, dict):
-                per_game = {}
-            per_game[app_name] = bool(enabled)
-            self.config.set("lsfg", per_game)
-
-        # Rewrite the launcher script(s) so the change takes effect on the
-        # next launch. Empty app_name = flip every game's script.
-        try:
-            if app_name:
-                await self._ensure_launcher_script(app_name)
-            else:
-                self._sync_launcher_scripts()
-        except Exception as e:
-            decky.logger.warning("launcher rewrite failed for lsfg: %s", e)
-            return {"ok": True, "warning": str(e)}
-        return {"ok": True, "enabled": bool(enabled)}
-
-    async def add_to_steam(self, app_name: str):
-        try:
-            appid = await self._add_to_steam(app_name, await self._installed_title(app_name))
-            return {"ok": True, "appid": appid}
-        except (SteamError, LegendaryError) as e:
-            return {"ok": False, "error": str(e)}
-        except OSError as e:
-            # Disk full / read-only mount / a file squatting on launchers: an
-            # escaping OSError rejects the Decky call, the UI's `finally` never
-            # runs and the button stays on "正在添加…" forever.
-            decky.logger.error("add_to_steam %s: %s", app_name, e)
-            return {"ok": False, "error": "写入失败: %s" % e}
+    def _launch_options_for(self, app_name: str) -> str:
+        """LaunchOptions to write when the shortcut is (re)created."""
+        entry = self._steam_entry(app_name)
+        existing = (entry.launch_options if entry is not None else "") or ""
+        merged, _ = merge_launch_options(existing, self._own_launch_args(app_name))
+        return merged
 
     async def remove_from_steam(self, app_name: str):
         try:
