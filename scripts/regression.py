@@ -329,6 +329,40 @@ def check_font_sizes():
     return not leftovers, "; ".join(leftovers[:4])
 
 
+DEVICE_WALKS = (
+    ("settings", "down", "24", "--top"),
+    ("settings", "up", "18"),
+)
+
+
+def check_device_nav():
+    """Walk the settings page on the real device and fail on a skipped row.
+
+    Opt-in (`--device`) because it needs a Deck on the LAN, and because it
+    drives the UI: it opens the plugin page and presses D-pad keys, so it must
+    not run while somebody is playing. GitHub's hosted runners cannot reach a
+    home network, hence the separate self-hosted workflow.
+    """
+    host = os.environ.get("DECK_HOST", "deck")
+    probe = subprocess.run(
+        ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=6", host, "true"],
+        capture_output=True, text=True,
+    )
+    if probe.returncode != 0:
+        return False, "连不上设备 %s（%s）" % (host, (probe.stderr or "").strip()[:80] or "ssh 失败")
+
+    script = os.path.join(ROOT, "scripts", "nav_walk.py")
+    for page, direction, count, *extra in DEVICE_WALKS:
+        r = subprocess.run(
+            [sys.executable, script, page, direction, count, *extra],
+            capture_output=True, text=True,
+        )
+        if r.returncode != 0:
+            tail = [ln for ln in (r.stdout or "").strip().splitlines() if ln.strip()][-3:]
+            return False, "%s %s %s 失败：%s" % (page, direction, count, " / ".join(tail))
+    return True, "设置页向下 21 步 / 向上 18 步，无反向滚动"
+
+
 def check_package():
     pkg = json.load(open(os.path.join(ROOT, "package.json"), encoding="utf-8"))
     binary = (pkg.get("remote_binary") or [{}])[0]
@@ -446,6 +480,8 @@ def main():
     step("suite: geomnav", lambda: run_suite("test_geomnav.py"))
     step("suite: backend smoke", lambda: run_suite("smoke_backend.py"))
     step("package.json", check_package)
+    if "--device" in sys.argv:
+        step("device: nav walk", check_device_nav)
     if build:
         step("rollup build", check_build)
         step("decky zip", check_zip)

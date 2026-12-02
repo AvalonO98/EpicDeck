@@ -50,7 +50,15 @@ pnpm build
 # 离线回归(语法 + i18n 四查 + 内容检查×2 + 三个套件,共 11 项;加 --build 是 13 项)
 python scripts/regression.py            # 加 --build 会连 rollup 和打包一起跑
 python scripts/regression.py --tmpdir <dir>   # .pyc 与三个套件的临时目录都放这里(默认系统临时目录)
+
+# 设备门禁(需要 Deck 在线;会打开插件页并真的按方向键,别在有人玩游戏时跑)
+python scripts/regression.py --device   # 11 项 + device: nav walk = 12 项
 ```
+
+`--device` 里的那一项用 `scripts/nav_walk.py` 走设置页(向下 24 步、向上 18 步),
+哪一步反向滚动就红。设备连不上时它是 **失败** 而不是跳过——要的就是"跑一次就定"。
+GitHub 托管 runner 在公网够不到家里的设备,所以另有一个只在 self-hosted runner 上跑的
+手动 workflow:`.github/workflows/device-nav.yml`(仓库变量 `DECK_HOST`,默认 `deck`)。
 
 > 仓库已提交 `pnpm-lock.yaml`,CI 用 `pnpm install --frozen-lockfile`(并开了 `cache: pnpm`)。
 > 改依赖后本地跑一次 `pnpm install` 把 lockfile 一起提交,否则 CI 会拒装。

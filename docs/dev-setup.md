@@ -178,8 +178,9 @@ git push origin v0.9.5
 ## 4. 验证环境是否真的可用
 
 ```bash
-pnpm test                     # = python3 scripts/regression.py，期望 10/10
-python scripts/regression.py --build   # 12/12（连 rollup 与 decky zip 一起验）
+pnpm test                     # = python3 scripts/regression.py，期望 11/11
+python scripts/regression.py --build   # 13/13（连 rollup 与 decky zip 一起验）
+python scripts/regression.py --device  # 12/12（多一项：设备上真实按键走查设置页）
 python scripts/smoke_backend.py        # 后端断言，期望 98/98
 pnpm package                  # 产出 EpicDeck-v<版本>.zip（约 282 KB）
 ```
@@ -270,7 +271,8 @@ ssh -i ~/.ssh/epicdeck_steamdeck deck@<设备IP> 'cd /tmp && python3 cdp_key.py 
 - [ ] `pnpm exec tsc --noEmit` 无输出
 - [ ] `pnpm build` 产出 `dist/index.js`
 - [ ] `pnpm test` 10/10
-- [ ] `python scripts/regression.py --build` 12/12
+- [ ] `python scripts/regression.py --build` 13/13
+- [ ] `python scripts/regression.py --device` 12/12（Deck 在线时；连不上会红，不跳过）
 - [ ] `git config user.name` / `user.email` 已设
 - [ ] `ssh -T git@github.com` 能认到账号（否则 push 会被 `Permission denied (publickey)` 挡住）
 - [ ] `~/.ssh/epicdeck_steamdeck` 存在且能登录设备（部署才需要）

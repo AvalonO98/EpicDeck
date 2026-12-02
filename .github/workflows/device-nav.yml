@@ -1,0 +1,45 @@
+name: Device nav walk
+
+# 需要一台**能访问 Steam Deck** 的 self-hosted runner：
+# GitHub 托管 runner 在公网，连不到家里的 192.168.x / steamdeck.local。
+# 只支持手动触发，不会随 push 自动跑（也避免和正在玩游戏的人抢设备）。
+#
+# runner 上需要：
+#   - ~/.ssh/config 里有一个能 ssh 到设备的 Host（默认叫 `deck`，
+#     也可以在仓库变量 DECK_HOST 里改成 IP）
+#   - python3（脚本只用标准库）
+#
+# 本地等价命令：python scripts/regression.py --device
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 向下按键次数
+        required: false
+        default: "24"
+
+concurrency:
+  group: device-nav
+  cancel-in-progress: false
+
+jobs:
+  nav:
+    runs-on: [self-hosted]
+    timeout-minutes: 20
+    env:
+      DECK_HOST: ${{ vars.DECK_HOST || 'deck' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 设备可达性
+        run: |
+          ssh -o BatchMode=yes -o ConnectTimeout=6 "$DECK_HOST" true
+          ssh -o BatchMode=yes "$DECK_HOST" \
+            'grep -m1 version /home/deck/homebrew/plugins/EpicDeck/package.json'
+
+      - name: 走查设置页 —— 向下
+        run: python3 scripts/nav_walk.py settings down "${{ inputs.count }}" --top
+
+      - name: 走查设置页 —— 向上
+        run: python3 scripts/nav_walk.py settings up 18
