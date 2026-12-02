@@ -308,22 +308,24 @@ def args_from_launch_options(value: str) -> str:
 
 
 def merge_launch_options(existing: str, args: str) -> tuple:
-    """Fold `args` into an existing LaunchOptions string.
+    """Put `args` into an existing LaunchOptions string.
 
-    Returns `(launch_options, args)`. A box without `%command%` was itself
-    being handed to the game, so it is folded into the arguments once instead
-    of being dropped — that keeps flags the user typed in Steam before this
-    version existed.
+    Returns `(launch_options, args)`. The result *replaces* the previous
+    arguments instead of appending, so saving twice cannot duplicate flags.
+
+    `%command%` is only kept when the user already wrote one: in that case the
+    text before it is an env/wrapper prefix (`MANGOHUD=1`, `gamemoderun`) and
+    the arguments belong after it. Otherwise the box stays a bare argument
+    list, because that is the one shape whose meaning does not depend on Steam
+    doing a `%command%` substitution — it appends the box to the executable.
     """
     existing = (existing or "").strip()
     args = (args or "").strip()
     prefix = ""
     if "%command%" in existing:
         prefix = existing.split("%command%", 1)[0].strip()
-    elif existing:
-        args = (existing + " " + args).strip()
-    if not prefix and not args:
-        return "", ""
+    if not prefix:
+        return args, args
     body = ("%command% " + args).strip() if args else "%command%"
     return ("%s %s" % (prefix, body)).strip(), args
 
@@ -3416,16 +3418,7 @@ class Plugin:
             # publishes them when it runs.
             return {"ok": True, "args": value, "in_steam": False}
 
-        options = entry.launch_options or ""
-        merged, folded = merge_launch_options(options, value)
-        if folded != value:
-            # The old box had no `%command%`, so Steam was handing it to the
-            # game verbatim: keep those flags by folding them into ours.
-            value = folded
-            try:
-                self._store_launch_args(app_name, value)
-            except OSError as e:
-                decky.logger.warning("launch args not persisted: %s", e)
+        merged, _ = merge_launch_options(entry.launch_options or "", value)
         try:
             landed = self.steam.set_launch_options(entry.exe, merged)
         except Exception as e:  # noqa: BLE001

@@ -585,10 +585,11 @@ async def run():
           merged == "MANGOHUD=1 %command% -new", merged)
     check("the rewrite replaces the stale arguments", folded == "-new", folded)
     merged, _ = main.merge_launch_options("", "-windowed")
-    check("empty box becomes %command% + args", merged == "%command% -windowed", merged)
+    check("a fresh box holds bare arguments (no %command%)",
+          merged == "-windowed", merged)
     merged, folded = main.merge_launch_options("-legacy", "-new")
-    check("a legacy bare box folds into the arguments",
-          merged == "%command% -legacy -new" and folded == "-legacy -new", merged)
+    check("saving twice cannot duplicate flags",
+          merged == "-new" and folded == "-new", merged)
     check("clearing leaves an empty box", main.merge_launch_options("", "")[0] == "", "")
     check("merge round-trips through the reader",
           main.args_from_launch_options(main.merge_launch_options("", "-a -b")[0]) == "-a -b",

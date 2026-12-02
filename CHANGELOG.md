@@ -207,18 +207,34 @@
 以前每个游戏的启动参数只存在于插件配置里，被拼进生成的启动脚本，**Steam 属性里是空的**。
 现在参数写进快捷方式的 `LaunchOptions`，游戏模式里能直接看到、也能改。
 
-- 参数不再进脚本：wrapper 只负责 `"$@"`，Steam 把启动选项原样传给它。两处都写会把每个
-  参数传两遍，所以只能留一处。
-- 合并规则（`merge_launch_options`）：用户自己写的 `%command%` 前缀（`MANGODB=1`、
-  `gamemoderun`）保留，只替换 `%command%` 后面的部分；没有 `%command%` 的老盒子，
-  Steam 本来就是把整串当参数传给游戏的，所以折叠进参数里一次，不丢。
+- 参数不再进脚本：wrapper 只负责 `"$@"`，Steam 把启动选项追加到 exe 后面传给它。
+  两处都写会把每个参数传两遍，所以只能留一处。
+- 默认写**裸参数**（`-windowed`）：这是唯一不依赖 Steam 做 `%command%` 替换的写法，
+  语义确定。只有用户自己在框里写过 `%command%` 时（`MANGODB=1 %command%`、
+  `gamemoderun %command%`），才保留那段前缀，把参数放在 `%command%` 之后。
+- 保存是**替换**不是追加：连按两次保存不会把参数写两遍。
 - 反向同步：打开详情页时以 Steam 里的值为准，不同则写回插件——在游戏模式里改完，
   插件内启动也用新值。
-- 已经在 Steam 里的游戏，插件加载时把老配置里的参数发布进空盒子（升级路径）。
-- 尚未加入 Steam 的游戏仍用插件副本，详情页会提示「只在插件内启动时生效」。
+- 已在 Steam 里的游戏，插件加载时把老配置里的参数发布进空盒子（升级路径）；
+  盒子非空则不动，因为那可能是更新的手工编辑。
+- 尚未加入 Steam 的游戏仍用插件副本（`direct=True` 时把参数显式放到命令行），
+  详情页提示「只在插件内启动时生效」。
 
-离线验证：`tsc` 无输出、`rollup` 正常、`regression.py` 10/10、`smoke_backend.py` **112/112**
-（新增 14 条：合并规则 8 条、wrapper 不再内嵌参数 2 条、vdf 原地改写 3 条、缺快捷方式返回 False）。
+实机验证（0.9.5-beta.17，设备 192.168.1.114）：
+
+| 步骤 | 结果 |
+|---|---|
+| 详情页输入 `-epicdecktest` | vdf 里 `LaunchOptions` 变成 `-epicdecktest`，配置同步 |
+| 重启 Steam | 值仍在（Steam 不会用内存覆盖外部写入） |
+| 点「启动游戏」 | Steam 启动快捷方式，`ps` 里游戏命令行带 `-epicdecktest` |
+
+顺带查清两件事：`SteamClient.Apps.RunGame` 必须传 **GameID**（`appStore` 里的 64 位串）
+和第四个参数 `100`，直接传 appid 会报 `invalid argument (arg 0)`——前端 `shortcutGameId()`
+已经这么做了，所以按钮是好的；`SetAppLaunchOptions(appid, str)` 也能写 vdf，但读不回来，
+没有采用。
+
+离线验证：`tsc` 无输出、`rollup` 正常、`regression.py` 10/10、`smoke_backend.py` **111/111**
+（新增 13 条：合并规则 7 条、wrapper 不再内嵌参数 2 条、vdf 原地改写 3 条、缺快捷方式 1 条）。
 
 ### 结构拆分（2026-11-18，第三轮审计 D8 / 3.8）
 
