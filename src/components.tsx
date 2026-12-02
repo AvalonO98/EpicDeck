@@ -9,7 +9,7 @@ import { useState, useRef, type CSSProperties, type ReactNode } from "react";
 import { FaExclamationTriangle, FaGamepad, FaRedo } from "react-icons/fa";
 import { STATE_LABEL, fmtEta, fmtSize, type InstallProgress, type LibraryFailure } from "./api";
 import { t } from "./i18n";
-import { COLOR } from "./tokens";
+import { COLOR, FONT } from "./tokens";
 
 // Steam's Focusable swaps in its own class when gamepad focus lands on an
 // element, so every highlight has to live in CSS — inline styles cannot react
@@ -178,7 +178,7 @@ textarea.ed-focus,
 }
 .ed-loc-path {
   font-family: monospace;
-  font-size: 0.82em;
+  font-size: ${FONT.caption};
   margin-top: 3px;
   word-break: break-all;
   user-select: text;
@@ -202,7 +202,7 @@ textarea.ed-focus,
 .ed-toolbar-hint {
   flex: 1 1 auto;
   text-align: right;
-  font-size: 0.8em;
+  font-size: ${FONT.caption};
   opacity: 0.5;
   white-space: nowrap;
   padding-right: 4px;
@@ -362,7 +362,7 @@ export function Cover({
   };
   if (!url || failed) {
     return (
-      <div style={{ ...box, opacity: 0.65, fontSize: "1.1em" }}>
+      <div style={{ ...box, opacity: 0.65, fontSize: FONT.title }}>
         <FaGamepad />
       </div>
     );
@@ -446,7 +446,7 @@ export function WarningBanner({ text, onRetry }: { text: string; onRetry?: () =>
         background: "rgba(255, 184, 77, 0.12)",
         border: "1px solid rgba(255, 184, 77, 0.35)",
         color: "#ffcf80",
-        fontSize: "0.85em",
+        fontSize: FONT.small,
         lineHeight: 1.4,
       }}
     >
@@ -457,7 +457,7 @@ export function WarningBanner({ text, onRetry }: { text: string; onRetry?: () =>
           onClick={onRetry}
           onActivate={onRetry}
           className="ed-chip"
-          style={{ padding: "4px 10px", fontSize: "0.95em", whiteSpace: "nowrap" }}
+          style={{ padding: "4px 10px", fontSize: FONT.body, whiteSpace: "nowrap" }}
         >
           {t('重试')}
         </Focusable>
@@ -543,7 +543,7 @@ export function ErrorBlock({
       </div>
       <ActionButton
         disabled={!!retrying}
-        style={{ marginTop: "14px", padding: "10px 18px", width: "fit-content", fontSize: "0.95em" }}
+        style={{ marginTop: "14px", padding: "10px 18px", width: "fit-content", fontSize: FONT.body }}
         onClick={onRetry}
       >
         <FaRedo /> {retrying ? t("正在重试…") : t("重试")}
@@ -571,14 +571,14 @@ export function StatBlock({
     >
       {/* 没有 `text-transform: uppercase`：中文标签本来不受影响，但混排的
           "加入 Steam" 会被渲染成 "加入 STEAM"，和详情页按钮的写法不一致（审计 V10）。 */}
-      <div style={{ fontSize: "0.84em", letterSpacing: "0.06em", opacity: 0.55 }}>
+      <div style={{ fontSize: FONT.small, letterSpacing: "0.06em", opacity: 0.55 }}>
         {label}
       </div>
-      <div style={{ fontSize: "1.45em", fontWeight: 700, color: accent ?? "#fff", lineHeight: 1.15 }}>
+      <div style={{ fontSize: FONT.display, fontWeight: 700, color: accent ?? "#fff", lineHeight: 1.15 }}>
         {value}
       </div>
       {sub ? (
-        <div style={{ fontSize: "0.84em", opacity: 0.55, overflow: "hidden", textOverflow: "ellipsis" }}>
+        <div style={{ fontSize: FONT.small, opacity: 0.55, overflow: "hidden", textOverflow: "ellipsis" }}>
           {sub}
         </div>
       ) : null}

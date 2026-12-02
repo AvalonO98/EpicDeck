@@ -35,7 +35,7 @@ import { NavRow } from "../components";
 import { getLang, t, tf } from "../i18n";
 import { readFsUI, writeFsUI } from "../shell/fsui";
 import { shallowEqual, usePluginSelector } from "../store";
-import { COLOR } from "../tokens";
+import { COLOR, FONT } from "../tokens";
 import { Pager } from "../ui/primitives";
 import type { Viewport } from "../viewport";
 import { PAGE_SIZE } from "../routes";
@@ -117,7 +117,7 @@ const LibraryTile = memo(forwardRef<HTMLDivElement, {
             borderRadius: "999px",
             background: "rgba(74,163,255,0.92)",
             color: "#04121f",
-            fontSize: "0.8em",
+            fontSize: FONT.caption,
             fontWeight: 700,
           }}
         >
@@ -134,7 +134,7 @@ const LibraryTile = memo(forwardRef<HTMLDivElement, {
             borderRadius: "999px",
             background: "rgba(0,0,0,0.55)",
             color: COLOR.accentSoft,
-            fontSize: "0.8em",
+            fontSize: FONT.caption,
             display: "flex",
             alignItems: "center",
           }}
@@ -157,7 +157,7 @@ const LibraryTile = memo(forwardRef<HTMLDivElement, {
         <div
           className="ed-tile-title"
           style={{
-            fontSize: "0.86em",
+            fontSize: FONT.small,
             fontWeight: 600,
             lineHeight: 1.2,
             color: "rgba(255,255,255,0.96)",
@@ -173,7 +173,7 @@ const LibraryTile = memo(forwardRef<HTMLDivElement, {
         </div>
         <div
           style={{
-            fontSize: "0.8em",
+            fontSize: FONT.caption,
             color: game.is_installed
               ? COLOR.success
               : game.non_installable
@@ -332,10 +332,10 @@ export function LibraryTab({
             data-active={f === filter ? "true" : "false"}
             onClick={() => chooseFilter(f)}
             onActivate={() => chooseFilter(f)}
-            style={{ padding: "6px 11px", fontSize: "0.86em", whiteSpace: "nowrap", flexShrink: 0 }}
+            style={{ padding: "6px 11px", fontSize: FONT.small, whiteSpace: "nowrap", flexShrink: 0 }}
           >
             {t(INSTALL_FILTER_LABEL[f])}{" "}
-            <span style={{ opacity: 0.6, fontSize: "0.92em" }}>{counts[f]}</span>
+            <span style={{ opacity: 0.6, fontSize: FONT.body }}>{counts[f]}</span>
           </Focusable>
         ))}
 
@@ -394,7 +394,7 @@ export function LibraryTab({
             padding: "40px 24px",
             textAlign: "center",
             opacity: 0.65,
-            fontSize: "0.95em",
+            fontSize: FONT.body,
             lineHeight: 1.7,
           }}
         >
@@ -454,7 +454,7 @@ export function LibraryTab({
           </div>
 
           {refreshing ? (
-            <div style={{ textAlign: "center", fontSize: "0.8em", opacity: 0.45, padding: "8px 0" }}>
+            <div style={{ textAlign: "center", fontSize: FONT.caption, opacity: 0.45, padding: "8px 0" }}>
               {t('正在刷新游戏库…')}
             </div>
           ) : null}

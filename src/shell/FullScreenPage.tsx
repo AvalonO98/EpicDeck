@@ -74,7 +74,7 @@ import {
 import { STEAM_BOTTOM_INSET, STEAM_TOP_INSET, useViewport } from "../viewport";
 import { LIBRARY_ROUTE } from "../routes";
 import { readFsUI, TAB_IDS, writeFsUI, type TabId } from "./fsui";
-import { COLOR } from "../tokens";
+import { COLOR, FONT } from "../tokens";
 import { DownloadsTab } from "../pages/Downloads";
 import { DetailView } from "../pages/Detail";
 import { LibraryTab } from "../pages/Library";
@@ -853,7 +853,7 @@ export function FullScreenPage() {
         onActivate={backOrClose}
         style={{
           padding: "0.45em 0.85em",
-          fontSize: "0.9em",
+          fontSize: FONT.body,
           display: "flex",
           alignItems: "center",
           gap: "0.4em",
@@ -880,7 +880,7 @@ export function FullScreenPage() {
             onActivate={() => showTab(item.id)}
             style={{
               padding: "0.45em 0.95em",
-              fontSize: "0.9em",
+              fontSize: FONT.body,
               display: "flex",
               alignItems: "center",
               gap: "0.45em",
@@ -896,7 +896,7 @@ export function FullScreenPage() {
                   background: COLOR.accent,
                   color: "#04121f",
                   borderRadius: "999px",
-                  fontSize: "0.8em",
+                  fontSize: FONT.caption,
                   padding: "0.08em 0.4em",
                   fontWeight: 800,
                 }}
@@ -911,7 +911,7 @@ export function FullScreenPage() {
       {viewport.compact ? null : (
         <div
           style={{
-            fontSize: "0.84em",
+            fontSize: FONT.small,
             opacity: 0.45,
             overflow: "hidden",
             textOverflow: "ellipsis",
@@ -937,7 +937,7 @@ export function FullScreenPage() {
         }}
         style={{
           padding: "0.45em 0.85em",
-          fontSize: "0.9em",
+          fontSize: FONT.body,
           display: "flex",
           alignItems: "center",
           gap: "0.4em",
@@ -1008,13 +1008,13 @@ export function FullScreenPage() {
         ) : !state.env.legendary_installed ? (
           <div style={{ display: "flex", justifyContent: "center", paddingTop: "20px" }}>
             <div className="ed-group" style={{ padding: "26px 28px", maxWidth: "640px" }}>
-              <div style={{ fontSize: "1.3em", fontWeight: 700, marginBottom: "8px" }}>{t('缺少 Legendary')}</div>
-              <div style={{ fontSize: "0.9em", opacity: 0.7, lineHeight: 1.6 }}>
+              <div style={{ fontSize: FONT.display, fontWeight: 700, marginBottom: "8px" }}>{t('缺少 Legendary')}</div>
+              <div style={{ fontSize: FONT.body, opacity: 0.7, lineHeight: 1.6 }}>
                 {t('SteamOS 没有 pip，插件会直接从 GitHub Releases 下载官方独立二进制（约 14 MB）。')}
               </div>
               <ActionButton
                 primary
-                style={{ padding: "11px 22px", fontSize: "0.95em", marginTop: "16px", width: "fit-content" }}
+                style={{ padding: "11px 22px", fontSize: FONT.body, marginTop: "16px", width: "fit-content" }}
                 onClick={async () => {
                   const r = await installLegendary();
                   if (r.ok) {
@@ -1037,7 +1037,7 @@ export function FullScreenPage() {
           // 又去输一次密码（复审 2.1 收尾）。
           <Scroller>
             <div style={{ padding: "28px 24px", maxWidth: "640px" }}>
-              <div style={{ fontSize: "1.12em", fontWeight: 700 }}>
+              <div style={{ fontSize: FONT.title, fontWeight: 700 }}>
                 {t("无法确认登录状态")}
               </div>
               <div style={{ marginTop: "8px", opacity: 0.7, lineHeight: 1.6 }}>

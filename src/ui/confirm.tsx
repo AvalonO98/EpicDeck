@@ -11,6 +11,7 @@
  */
 import { ConfirmModal, showModal } from "@decky/ui";
 import { t } from "../i18n";
+import { FONT } from "../tokens";
 
 export function confirmAction(title: string, body: string, okText: string): Promise<boolean> {
   return new Promise((resolve) => {
@@ -23,7 +24,7 @@ export function confirmAction(title: string, body: string, okText: string): Prom
     showModal(
       <ConfirmModal
         strTitle={title}
-        strDescription={<div style={{ fontSize: "0.9em", lineHeight: 1.5 }}>{body}</div>}
+        strDescription={<div style={{ fontSize: FONT.body, lineHeight: 1.5 }}>{body}</div>}
         strOKButtonText={okText}
         strCancelButtonText={t("取消")}
         onOK={() => finish(true)}

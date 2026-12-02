@@ -35,6 +35,7 @@ import {
 } from "./store";
 import { openFullScreen } from "./shell/FullScreenPage";
 import { t, tf, useLangVersion } from "./i18n";
+import { FONT } from "./tokens";
 
 /** Legendary missing: SteamOS has no pip, so the plugin downloads the binary. */
 function MissingDependency({ onInstalled }: { onInstalled: () => void }) {
@@ -57,7 +58,7 @@ function MissingDependency({ onInstalled }: { onInstalled: () => void }) {
       <PanelSectionRow>
         <div style={{ padding: "12px 0" }}>
           <p>{t('未检测到 Legendary(SteamOS 无 pip,无法用 pip 安装)。')}</p>
-          <p style={{ opacity: 0.7, fontSize: "0.85em" }}>
+          <p style={{ opacity: 0.7, fontSize: FONT.small }}>
             {t('点击下方按钮,将自动从 GitHub Releases 下载官方独立二进制(约 14 MB,无需 Python)。')}
           </p>
         </div>
@@ -162,7 +163,7 @@ function FirstRunView({
       </PanelSectionRow>
       {note && (
         <PanelSectionRow>
-          <div style={{ color: "#ff8a80", fontSize: "0.9em", wordBreak: "break-all" }}>{note}</div>
+          <div style={{ color: "#ff8a80", fontSize: FONT.body, wordBreak: "break-all" }}>{note}</div>
         </PanelSectionRow>
       )}
       <PanelSectionRow>
@@ -269,19 +270,19 @@ function QuickPanel({ onLogout, onSwitchAccount }: { onLogout: () => void; onSwi
               className="ed-qam-account"
               style={{ minWidth: 0, flex: "1 1 auto" }}
             >
-              <div style={{ fontWeight: 700, fontSize: "0.98em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <div style={{ fontWeight: 700, fontSize: FONT.body, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {auth?.display_name || t("Epic 账号")}
               </div>
-              <div style={{ fontSize: "0.84em", opacity: 0.55, marginTop: "1px" }}>
+              <div style={{ fontSize: FONT.small, opacity: 0.55, marginTop: "1px" }}>
                 {tf("共 {0} 个 · 已安装 {1}", games.length, installed)}
                 {cachedAt ? tf(" · {0}更新", fmtAgo(cachedAt)) : ""}
               </div>
             </div>
             <div style={{ display: "flex", gap: "6px", flexShrink: 0 }}>
-              <DialogButton onClick={onSwitchAccount} style={{ padding: "4px 10px", fontSize: "0.8em", minWidth: 0 }}>
+              <DialogButton onClick={onSwitchAccount} style={{ padding: "4px 10px", fontSize: FONT.caption, minWidth: 0 }}>
                 {t('切换')}
               </DialogButton>
-              <DialogButton onClick={onLogout} style={{ padding: "4px 10px", fontSize: "0.8em", minWidth: 0 }}>
+              <DialogButton onClick={onLogout} style={{ padding: "4px 10px", fontSize: FONT.caption, minWidth: 0 }}>
                 {t('登出')}
               </DialogButton>
             </div>
@@ -330,7 +331,7 @@ function QuickPanel({ onLogout, onSwitchAccount }: { onLogout: () => void; onSwi
                 <div style={{ padding: "2px 0 4px" }}>
                   <div
                     style={{
-                      fontSize: "0.9em",
+                      fontSize: FONT.body,
                       fontWeight: 600,
                       overflow: "hidden",
                       textOverflow: "ellipsis",
@@ -354,7 +355,7 @@ function QuickPanel({ onLogout, onSwitchAccount }: { onLogout: () => void; onSwi
 
       <PanelSection>
         <PanelSectionRow>
-          <div style={{ fontSize: "0.82em", opacity: 0.45, lineHeight: 1.5, display: "flex", alignItems: "center", gap: "6px" }}>
+          <div style={{ fontSize: FONT.caption, opacity: 0.45, lineHeight: 1.5, display: "flex", alignItems: "center", gap: "6px" }}>
             <FaSteamSymbol /> {t('添加进 Steam 的游戏会带封面，重启 Steam 后出现在「非 Steam 游戏」里')}
           </div>
         </PanelSectionRow>

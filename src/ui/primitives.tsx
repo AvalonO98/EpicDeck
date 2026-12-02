@@ -12,6 +12,7 @@
 import { Focusable } from "@decky/ui";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import type { CSSProperties, ReactNode } from "react";
+import { FONT } from "../tokens";
 
 /** Prev / next arrows with the "1 / 10" counter between them. */
 export function Pager({
@@ -30,7 +31,7 @@ export function Pager({
     borderRadius: "8px",
     background: "rgba(255,255,255,0.07)",
     border: "1px solid rgba(255,255,255,0.1)",
-    fontSize: "0.85em",
+    fontSize: FONT.small,
     display: "flex",
     alignItems: "center",
     flexShrink: 0,
@@ -52,7 +53,7 @@ export function Pager({
       </Focusable>
       <div
         style={{
-          fontSize: "0.85em",
+          fontSize: FONT.small,
           opacity: 0.8,
           whiteSpace: "nowrap",
           minWidth: "56px",
@@ -80,8 +81,8 @@ export function Pager({
 export function SectionTitle({ children, hint }: { children: ReactNode; hint?: string }) {
   return (
     <div style={{ display: "flex", alignItems: "baseline", gap: "10px", margin: "0 0 10px 2px" }}>
-      <div style={{ fontSize: "1.02em", fontWeight: 700, letterSpacing: "0.01em" }}>{children}</div>
-      {hint ? <div style={{ fontSize: "0.8em", opacity: 0.5 }}>{hint}</div> : null}
+      <div style={{ fontSize: FONT.title, fontWeight: 700, letterSpacing: "0.01em" }}>{children}</div>
+      {hint ? <div style={{ fontSize: FONT.caption, opacity: 0.5 }}>{hint}</div> : null}
     </div>
   );
 }

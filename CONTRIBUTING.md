@@ -47,7 +47,7 @@ npx tsc --noEmit      # 或 pnpm exec tsc --noEmit
 # 构建(提交前必须通过)
 pnpm build
 
-# 离线回归(语法 + i18n 四查 + 内容检查 + 三个套件,共 10 项;加 --build 是 12 项)
+# 离线回归(语法 + i18n 四查 + 内容检查×2 + 三个套件,共 11 项;加 --build 是 13 项)
 python scripts/regression.py            # 加 --build 会连 rollup 和打包一起跑
 python scripts/regression.py --tmpdir <dir>   # .pyc 与三个套件的临时目录都放这里(默认系统临时目录)
 ```

@@ -30,7 +30,7 @@ import {
 import { ActionButton, Cover, NavRow, ProgressInline, Scroller } from "../components";
 import { t, tf } from "../i18n";
 import { actions, shallowEqual, usePluginSelector } from "../store";
-import { COLOR } from "../tokens";
+import { COLOR, FONT } from "../tokens";
 import { confirmAction } from "../ui/confirm";
 import { Group } from "../ui/primitives";
 
@@ -470,7 +470,7 @@ function DetailBody({
               className="ed-chip"
               style={{
                 padding: "4px 10px",
-                fontSize: "0.84em",
+                fontSize: FONT.small,
                 color: installed ? COLOR.success : "rgba(255,255,255,0.7)",
               }}
             >
@@ -479,7 +479,7 @@ function DetailBody({
             {inSteam ? (
               <span
                 className="ed-chip"
-                style={{ padding: "4px 10px", fontSize: "0.84em", display: "flex", gap: "5px", alignItems: "center" }}
+                style={{ padding: "4px 10px", fontSize: FONT.small, display: "flex", gap: "5px", alignItems: "center" }}
               >
                 <FaSteamSymbol /> Steam
               </span>
@@ -494,7 +494,7 @@ function DetailBody({
                 }
                 style={{
                   padding: "4px 10px",
-                  fontSize: "0.84em",
+                  fontSize: FONT.small,
                   color: PROTONDB_COLOR[proton.tier] ?? "rgba(255,255,255,0.75)",
                 }}
               >
@@ -507,8 +507,8 @@ function DetailBody({
 
         <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "14px" }}>
           <div>
-            <div style={{ fontSize: "1.55em", fontWeight: 800, lineHeight: 1.2 }}>{game.title}</div>
-            <div style={{ marginTop: "6px", fontSize: "0.85em", opacity: 0.6, display: "flex", gap: "14px", flexWrap: "wrap" }}>
+            <div style={{ fontSize: FONT.display, fontWeight: 800, lineHeight: 1.2 }}>{game.title}</div>
+            <div style={{ marginTop: "6px", fontSize: FONT.small, opacity: 0.6, display: "flex", gap: "14px", flexWrap: "wrap" }}>
               <span>
                 {installed
                   ? game.installed_size > 0
@@ -548,7 +548,7 @@ function DetailBody({
                 className="ed-info"
                 style={{
                   padding: "10px 14px",
-                  fontSize: "0.85em",
+                  fontSize: FONT.small,
                   color: COLOR.warning,
                   lineHeight: 1.55,
                   maxWidth: "40em",
@@ -560,7 +560,7 @@ function DetailBody({
               <ActionButton
                 primary
                 disabled={!!busy}
-                style={{ padding: "12px 26px", fontSize: "1em" }}
+                style={{ padding: "12px 26px", fontSize: FONT.body }}
                 onClick={doLaunch}
               >
                 <FaPlay /> {busy === "launch" ? t("正在启动…") : t("启动游戏")}
@@ -569,7 +569,7 @@ function DetailBody({
               <ActionButton
                 danger
                 disabled={!!busy}
-                style={{ padding: "12px 26px", fontSize: "1em" }}
+                style={{ padding: "12px 26px", fontSize: FONT.body }}
                 onClick={() => void doCancel()}
               >
                 <FaTrash /> {t('取消下载')}
@@ -578,7 +578,7 @@ function DetailBody({
               <ActionButton
                 primary
                 disabled={!!busy}
-                style={{ padding: "12px 26px", fontSize: "1em" }}
+                style={{ padding: "12px 26px", fontSize: FONT.body }}
                 onClick={doInstall}
               >
                 <FaDownload /> {busy === "install" ? t("正在准备…") : t("下载并安装")}
@@ -587,7 +587,7 @@ function DetailBody({
 
             <ActionButton
               disabled={!!busy || !installed}
-              style={{ padding: "12px 20px", fontSize: "0.95em" }}
+              style={{ padding: "12px 20px", fontSize: FONT.body }}
               onClick={doToggleSteam}
             >
               <FaSteamSymbol /> {inSteam ? t("从 Steam 移除") : t("添加到 Steam")}
@@ -597,7 +597,7 @@ function DetailBody({
               <ActionButton
                 danger
                 disabled={!!busy}
-                style={{ padding: "12px 20px", fontSize: "0.95em" }}
+                style={{ padding: "12px 20px", fontSize: FONT.body }}
                 onClick={doUninstall}
               >
                 <FaTrash /> {t('卸载')}
@@ -607,7 +607,7 @@ function DetailBody({
 
           {!installed && !active ? (
             <Group style={{ padding: "14px 16px" }}>
-              <div style={{ fontSize: "0.8em", opacity: 0.55, marginBottom: "8px" }}>{t('安装位置')}</div>
+              <div style={{ fontSize: FONT.caption, opacity: 0.55, marginBottom: "8px" }}>{t('安装位置')}</div>
               <Dropdown
                 rgOptions={dirOptions}
                 selectedOption={target}
@@ -617,7 +617,7 @@ function DetailBody({
           ) : null}
 
           <Group style={{ padding: "14px 16px" }}>
-            <div style={{ fontSize: "0.8em", opacity: 0.55, marginBottom: "8px" }}>
+            <div style={{ fontSize: FONT.caption, opacity: 0.55, marginBottom: "8px" }}>
               {t("启动参数")}{argsNote ? ` · ${argsNote}` : ""}
             </div>
             <TextField
@@ -627,7 +627,7 @@ function DetailBody({
                 setArgsDirty(true);
               }}
             />
-            <div style={{ fontSize: "0.78em", opacity: 0.45, marginTop: "6px" }}>
+            <div style={{ fontSize: FONT.caption, opacity: 0.45, marginTop: "6px" }}>
               {t("写入 Steam 属性 → 启动选项，游戏模式里能直接看到和修改；如 -windowed，留空即清空")}
             </div>
           </Group>
@@ -646,7 +646,7 @@ function DetailBody({
               />
               <div
                 style={{
-                  fontSize: "0.84em",
+                  fontSize: FONT.small,
                   marginTop: "8px",
                   color: lsfg.enabled ? COLOR.success : "rgba(255,255,255,0.5)",
                 }}
@@ -655,7 +655,7 @@ function DetailBody({
                   ? t("已开启：启动时会经 ~/lsfg 包装插帧（可在启动日志里看到 [lsfg] 记录）")
                   : t("已关闭：启动时不加插帧层")}
               </div>
-              <div style={{ fontSize: "0.82em", marginTop: "6px", opacity: 0.5 }}>
+              <div style={{ fontSize: FONT.caption, marginTop: "6px", opacity: 0.5 }}>
                 {t('插帧通过 ~/lsfg 包装实现，不会写入上方「启动参数」，所以启动参数里看不到。')}
               </div>
             </Group>
@@ -663,38 +663,38 @@ function DetailBody({
 
           {cloud?.supported && installed ? (
             <Group style={{ padding: "14px 16px" }}>
-              <div style={{ fontSize: "0.9em", marginBottom: "8px" }}>
+              <div style={{ fontSize: FONT.body, marginBottom: "8px" }}>
                 {t("Epic 云存档")}
                 {cloud.folder ? (
-                  <span style={{ opacity: 0.55, marginLeft: "8px", fontSize: "0.85em" }}>
+                  <span style={{ opacity: 0.55, marginLeft: "8px", fontSize: FONT.small }}>
                     {cloud.folder}
                   </span>
                 ) : null}
               </div>
               <NavRow level="detail-actions" style={{ gap: "8px", flexWrap: "wrap" }}>
                 <ActionButton
-                  style={{ padding: "9px 14px", fontSize: "0.86em" }}
+                  style={{ padding: "9px 14px", fontSize: FONT.small }}
                   disabled={!!cloudBusy}
                   onClick={() => void doCloudSync("download")}
                 >
                   {cloudBusy === "download" ? t("下载中…") : t("下载云端存档")}
                 </ActionButton>
                 <ActionButton
-                  style={{ padding: "9px 14px", fontSize: "0.86em" }}
+                  style={{ padding: "9px 14px", fontSize: FONT.small }}
                   disabled={!!cloudBusy}
                   onClick={() => void doCloudSync("upload")}
                 >
                   {cloudBusy === "upload" ? t("上传中…") : t("上传本地存档")}
                 </ActionButton>
                 <ActionButton
-                  style={{ padding: "9px 14px", fontSize: "0.86em" }}
+                  style={{ padding: "9px 14px", fontSize: FONT.small }}
                   disabled={!!cloudBusy}
                   onClick={() => void doCloudSync("sync")}
                 >
                   {cloudBusy === "sync" ? t("同步中…") : t("双向同步")}
                 </ActionButton>
               </NavRow>
-              <div style={{ fontSize: "0.82em", marginTop: "8px", opacity: 0.55 }}>
+              <div style={{ fontSize: FONT.caption, marginTop: "8px", opacity: 0.55 }}>
                 {t('只在点按钮时同步；插件不会在启动时自动覆盖本地存档。')}
               </div>
             </Group>
@@ -704,7 +704,7 @@ function DetailBody({
               (the LSFG toggle), and a focused element is the only thing the
               navigator scrolls to. `.ed-info` gives the cursor a landing spot
               so the left stick can reach this line — and the LSFG hint above it. */}
-          <div tabIndex={0} className="ed-info" style={{ fontSize: "0.82em", opacity: 0.7 }}>
+          <div tabIndex={0} className="ed-info" style={{ fontSize: FONT.caption, opacity: 0.7 }}>
             {game.app_name}
             {tf(" · 版本 {0}", game.version || t("未知"))}
           </div>

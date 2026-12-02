@@ -133,10 +133,20 @@ def iter_string_literals(src):
 
 
 def ui_sources():
-    for name in sorted(os.listdir(SRC)):
-        if not name.endswith((".ts", ".tsx")) or "i18n" in name:
-            continue
-        yield name, io.open(os.path.join(SRC, name), encoding="utf-8").read()
+    """Every UI module, including pages/, shell/ and ui/.
+
+    This used to list the top level only. Splitting `fullscreen.tsx` into
+    subdirectories silently took those 8 files out of the scan, so the guard
+    that catches unwrapped Chinese stopped looking at most of the UI.
+    """
+    for root, dirs, files in os.walk(SRC):
+        dirs.sort()
+        for name in sorted(files):
+            if not name.endswith((".ts", ".tsx")) or "i18n" in name:
+                continue
+            path = os.path.join(root, name)
+            yield (os.path.relpath(path, SRC).replace("\\", "/"),
+                   io.open(path, encoding="utf-8").read())
 
 
 def blank_label_maps(src):
@@ -297,6 +307,28 @@ def run_suite(name, extra=()):
     return (proc.returncode == 0, summary)
 
 
+FONT_LITERAL = re.compile(r'fontSize: *"([^"]+)"|font-size: *([0-9.]+em)')
+
+# The empty-state icon in Downloads is sized by font-size; it is not type.
+FONT_ALLOWED = {("pages/Downloads.tsx", "2em")}
+
+
+def check_font_sizes():
+    """No raw `em` sizes outside tokens.ts.
+
+    22 hand-tuned values had drifted apart by single pixels; the five-step
+    scale in `tokens.ts` only holds if new code uses it (audit B7).
+    """
+    leftovers = []
+    for name, src in ui_sources():
+        for m in FONT_LITERAL.finditer(src):
+            value = m.group(1) or m.group(2)
+            if (name, value) in FONT_ALLOWED:
+                continue
+            leftovers.append("%s: %s" % (name, m.group(0)))
+    return not leftovers, "; ".join(leftovers[:4])
+
+
 def check_package():
     pkg = json.load(open(os.path.join(ROOT, "package.json"), encoding="utf-8"))
     binary = (pkg.get("remote_binary") or [{}])[0]
@@ -409,6 +441,7 @@ def main():
     step("i18n label maps", check_translated_maps)
     step("no module-scope t()", check_no_module_scope_t)
     step("no unwrapped Chinese", check_unwrapped_chinese)
+    step("no raw font sizes", check_font_sizes)
     step("suite: i18n", lambda: run_suite("test_i18n.py"))
     step("suite: geomnav", lambda: run_suite("test_geomnav.py"))
     step("suite: backend smoke", lambda: run_suite("smoke_backend.py"))

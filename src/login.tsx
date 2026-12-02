@@ -22,7 +22,7 @@ import {
   startPhoneLogin,
 } from "./api";
 import { t } from "./i18n";
-import { COLOR } from "./tokens";
+import { COLOR, FONT } from "./tokens";
 
 function QrImage({ url }: { url: string }) {
   const [dataUrl, setDataUrl] = useState<string>("");
@@ -218,7 +218,7 @@ export function LoginPanel({
       <ConfirmModal
         strTitle={t("在 Steam 浏览器中登录")}
         strDescription={
-          <div style={{ lineHeight: 1.6, fontSize: "0.9em" }}>
+          <div style={{ lineHeight: 1.6, fontSize: FONT.body }}>
             <div style={{ marginBottom: "10px" }}>
               {t('会弹出 Steam 浏览器打开 Epic 登录页，登录你的账号。')}
             </div>
@@ -228,7 +228,7 @@ export function LoginPanel({
             <div
               style={{
                 fontFamily: "monospace",
-                fontSize: "0.84em",
+                fontSize: FONT.small,
                 background: "rgba(0,0,0,0.35)",
                 padding: "10px",
                 borderRadius: "6px",
@@ -392,7 +392,7 @@ export function LoginPanel({
           </div>
         </PanelSectionRow>
         <PanelSectionRow>
-          <div style={{ padding: "0 0 6px", fontSize: "0.82em", lineHeight: 1.5, opacity: 0.65 }}>
+          <div style={{ padding: "0 0 6px", fontSize: FONT.caption, lineHeight: 1.5, opacity: 0.65 }}>
             {t('手机和 Steam Deck 需要连同一个 WiFi（局域网），否则扫码会连不上。')}
           </div>
         </PanelSectionRow>
@@ -409,7 +409,7 @@ export function LoginPanel({
           <PanelSectionRow>
             <div
               style={{
-                fontSize: "0.84em",
+                fontSize: FONT.small,
                 opacity: 0.75,
                 wordBreak: "break-all",
                 textAlign: "center",
@@ -421,14 +421,14 @@ export function LoginPanel({
         ) : null}
         {phoneMode && session && session.state === "waiting" ? (
           <PanelSectionRow>
-            <div style={{ padding: "6px 0", fontSize: "0.88em", lineHeight: 1.5, color: COLOR.accentSoft }}>
+            <div style={{ padding: "6px 0", fontSize: FONT.small, lineHeight: 1.5, color: COLOR.accentSoft }}>
               {session.message || t("等待手机完成登录…（这个页面别关）")}
             </div>
           </PanelSectionRow>
         ) : null}
         {msg ? (
           <PanelSectionRow>
-            <div style={{ padding: "6px 0", fontSize: "0.85em", opacity: 0.9 }}>{msg}</div>
+            <div style={{ padding: "6px 0", fontSize: FONT.small, opacity: 0.9 }}>{msg}</div>
           </PanelSectionRow>
         ) : null}
         <PanelSectionRow>
@@ -469,7 +469,7 @@ export function LoginPanel({
         <PanelSectionRow>
           <div
             style={{
-              fontSize: "0.84em",
+              fontSize: FONT.small,
               opacity: 0.75,
               wordBreak: "break-all",
               textAlign: "center",
@@ -504,7 +504,7 @@ export function LoginPanel({
         </PanelSectionRow>
         {msg ? (
           <PanelSectionRow>
-            <div style={{ padding: "6px 0", fontSize: "0.85em", opacity: 0.9 }}>{msg}</div>
+            <div style={{ padding: "6px 0", fontSize: FONT.small, opacity: 0.9 }}>{msg}</div>
           </PanelSectionRow>
         ) : null}
         <PanelSectionRow>
@@ -529,24 +529,24 @@ export function LoginPanel({
     body = (
       <PanelSection title={t("脚本登录中")}>
         <PanelSectionRow>
-          <div style={{ padding: "8px 0 4px", fontSize: "1.05em", fontWeight: 600, lineHeight: 1.5 }}>
+          <div style={{ padding: "8px 0 4px", fontSize: FONT.title, fontWeight: 600, lineHeight: 1.5 }}>
             {t('在打开的窗口里登录 Epic，插件会自己取授权码')}
           </div>
         </PanelSectionRow>
         <PanelSectionRow>
-          <div style={{ padding: "0 0 4px", fontSize: "0.82em", lineHeight: 1.5, opacity: 0.7 }}>
+          <div style={{ padding: "0 0 4px", fontSize: FONT.caption, lineHeight: 1.5, opacity: 0.7 }}>
             {t('登录成功后浏览器会停在 JSON 页面，按')} <b>B</b> {t('关掉即可。')}
           </div>
         </PanelSectionRow>
         {session.message ? (
           <PanelSectionRow>
-            <div style={{ padding: "4px 0", fontSize: "0.88em", lineHeight: 1.5, color: COLOR.accentSoft }}>
+            <div style={{ padding: "4px 0", fontSize: FONT.small, lineHeight: 1.5, color: COLOR.accentSoft }}>
               {session.message}
             </div>
           </PanelSectionRow>
         ) : null}
         <PanelSectionRow>
-          <div style={{ padding: "2px 0 6px", fontSize: "0.84em", lineHeight: 1.55, opacity: 0.55 }}>
+          <div style={{ padding: "2px 0 6px", fontSize: FONT.small, lineHeight: 1.55, opacity: 0.55 }}>
             {t('没反应？可重新打开登录页，或改用手机扫码 / 手动粘贴授权码。')}
           </div>
         </PanelSectionRow>
@@ -601,12 +601,12 @@ export function LoginPanel({
         </PanelSectionRow>
         {failure ? (
           <PanelSectionRow>
-            <div style={{ padding: "6px 0", fontSize: "0.85em", lineHeight: 1.5 }}>{failure}</div>
+            <div style={{ padding: "6px 0", fontSize: FONT.small, lineHeight: 1.5 }}>{failure}</div>
           </PanelSectionRow>
         ) : null}
         {msg ? (
           <PanelSectionRow>
-            <div style={{ padding: "6px 0", fontSize: "0.85em", lineHeight: 1.5, wordBreak: "break-all" }}>
+            <div style={{ padding: "6px 0", fontSize: FONT.small, lineHeight: 1.5, wordBreak: "break-all" }}>
               {msg}
             </div>
           </PanelSectionRow>

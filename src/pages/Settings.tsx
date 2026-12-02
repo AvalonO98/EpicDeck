@@ -44,7 +44,7 @@ import { bootstrapLang } from "../langboot";
 import { readFsUI, writeFsUI } from "../shell/fsui";
 import { PLUGIN_VERSION } from "../shell/version";
 import { signOut, switchAccount, usePluginState } from "../store";
-import { COLOR } from "../tokens";
+import { COLOR, FONT } from "../tokens";
 import { confirmAction } from "../ui/confirm";
 import { Group, SectionTitle } from "../ui/primitives";
 
@@ -168,11 +168,11 @@ function DataLocations() {
                   gap: "10px",
                 }}
               >
-                <span style={{ fontWeight: 600, fontSize: "0.9em" }}>{it.label}</span>
-                <span style={{ fontSize: "0.8em", opacity: 0.45, flexShrink: 0 }}>{t('按 A 复制')}</span>
+                <span style={{ fontWeight: 600, fontSize: FONT.body }}>{it.label}</span>
+                <span style={{ fontSize: FONT.caption, opacity: 0.45, flexShrink: 0 }}>{t('按 A 复制')}</span>
               </div>
               <div className="ed-loc-path">{it.path}</div>
-              <div style={{ fontSize: "0.82em", opacity: 0.5, marginTop: "3px" }}>{it.note}</div>
+              <div style={{ fontSize: FONT.caption, opacity: 0.5, marginTop: "3px" }}>{it.note}</div>
             </Focusable>
           ))}
         </NavRow>
@@ -398,7 +398,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "1.4em",
+                fontSize: FONT.display,
                 fontWeight: 800,
                 flexShrink: 0,
               }}
@@ -406,10 +406,10 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
               {(auth?.display_name || "?").slice(0, 1).toUpperCase()}
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: "1.15em", fontWeight: 700 }}>
+              <div style={{ fontSize: FONT.title, fontWeight: 700 }}>
                 {auth?.display_name || t("未登录")}
               </div>
-              <div style={{ fontSize: "0.82em", opacity: 0.55, marginTop: "3px" }}>
+              <div style={{ fontSize: FONT.caption, opacity: 0.55, marginTop: "3px" }}>
                 {auth?.account_id ? tf("账号 ID {0}", maskPersonal(auth.account_id)) : t("尚未登录 Epic 账号")}
                 {stats.hours > 0 ? tf(" · 累计游玩 {0} 小时", stats.hours.toFixed(1)) : ""}
               </div>
@@ -418,7 +418,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
               {auth?.logged_in ? (
                 <>
                   <ActionButton
-                    style={{ padding: "10px 18px", fontSize: "0.9em" }}
+                    style={{ padding: "10px 18px", fontSize: FONT.body }}
                     onClick={async () => {
                       const ok = await confirmAction(
                         t("切换 Epic 账号？"),
@@ -434,7 +434,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                     {t('切换账号')}
                   </ActionButton>
                   <ActionButton
-                    style={{ padding: "10px 18px", fontSize: "0.9em" }}
+                    style={{ padding: "10px 18px", fontSize: FONT.body }}
                     onClick={async () => {
                       // Signing out deletes the credentials on disk, so the user
                       // has to go through Epic's browser flow again. That is
@@ -457,7 +457,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
               ) : (
                 <ActionButton
                   primary
-                  style={{ padding: "10px 18px", fontSize: "0.9em" }}
+                  style={{ padding: "10px 18px", fontSize: FONT.body }}
                   onClick={onGoLogin}
                 >
                   {t('去登录')}
@@ -508,7 +508,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
             <NavRow level="steam-actions" style={{ gap: "10px", marginTop: "12px", flexWrap: "wrap" }}>
               <ActionButton
                 disabled={busy === "sync"}
-                style={{ padding: "10px 16px", fontSize: "0.9em" }}
+                style={{ padding: "10px 16px", fontSize: FONT.body }}
                 onClick={async () => {
                   if (busy) return;
                   setBusy("sync");
@@ -533,7 +533,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
               </ActionButton>
               <ActionButton
                 disabled={busy === "art"}
-                style={{ padding: "10px 16px", fontSize: "0.9em" }}
+                style={{ padding: "10px 16px", fontSize: FONT.body }}
                 onClick={async () => {
                   if (busy) return;
                   setBusy("art");
@@ -553,7 +553,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 {t('补齐封面与图标')}
               </ActionButton>
               <ActionButton
-                style={{ padding: "10px 16px", fontSize: "0.9em" }}
+                style={{ padding: "10px 16px", fontSize: FONT.body }}
                 onClick={async () => {
                   const ok = await confirmAction(
                     t("重启 Steam？"),
@@ -588,7 +588,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                   selectedOption={settings.proton_path || ""}
                   onChange={(e) => update("proton_path", e.data)}
                 />
-                <div style={{ fontSize: "0.84em", opacity: 0.5, marginTop: "6px" }}>
+                <div style={{ fontSize: FONT.small, opacity: 0.5, marginTop: "6px" }}>
                   {t("自动 = 优先 GE-Proton，其次 Steam 自带的最新正式版")}
                   {env.proton ? tf(" · 当前 {0}", env.proton ?? "") : ""}
                 </div>
@@ -606,7 +606,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                     await update("lsfg_default", v);
                   }}
                 />
-                <div style={{ fontSize: "0.82em", opacity: 0.5, marginTop: "6px" }}>
+                <div style={{ fontSize: FONT.caption, opacity: 0.5, marginTop: "6px" }}>
                   {t('插帧通过 ~/lsfg 包装实现，不是启动参数，所以游戏启动参数里看不到相关内容。')}
                 </div>
               </div>
@@ -619,7 +619,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
           <SectionTitle hint={t("Legendary 没有精确限速，用并发数分档控速")}>{t('下载')}</SectionTitle>
           <Group>
             <div style={{ maxWidth: "460px" }}>
-              <div style={{ fontSize: "0.82em", opacity: 0.7, marginBottom: "8px" }}>
+              <div style={{ fontSize: FONT.caption, opacity: 0.7, marginBottom: "8px" }}>
                 {t('下载并发（越少越慢，也越省带宽）')}
               </div>
               <Dropdown
@@ -633,23 +633,23 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 selectedOption={Number(settings.max_workers || 0)}
                 onChange={(e) => update("max_workers", Number(e.data))}
               />
-              <div style={{ fontSize: "0.84em", opacity: 0.5, marginTop: "6px" }}>
+              <div style={{ fontSize: FONT.small, opacity: 0.5, marginTop: "6px" }}>
                 {t('只能按档降速，做不到精确到 KB/s；数值是实测参考，实际受 CDN 和网络影响')}
               </div>
             </div>
 
             <div style={{ marginTop: "14px", maxWidth: "460px" }}>
-              <div style={{ fontSize: "0.82em", opacity: 0.7, marginBottom: "8px" }}>
+              <div style={{ fontSize: FONT.caption, opacity: 0.7, marginBottom: "8px" }}>
                 {t('首选 CDN 节点（留空 = 自动）')}
               </div>
               <TextField
                 value={settings.preferred_cdn || ""}
                 onChange={(e: any) => update("preferred_cdn", e.target.value)}
               />
-              <div style={{ fontSize: "0.78em", opacity: 0.45, marginTop: "6px" }}>
+              <div style={{ fontSize: FONT.caption, opacity: 0.45, marginTop: "6px" }}>
                 {t("例如 epicgames-download1-1251447533.file.myqcloud.com")}
               </div>
-              <div style={{ fontSize: "0.84em", opacity: 0.5, marginTop: "6px" }}>
+              <div style={{ fontSize: FONT.small, opacity: 0.5, marginTop: "6px" }}>
                 {t('只填主机名（不含 http://）。国内机器 Epic 通常已自动分配腾讯云节点，一般无需改')}
               </div>
             </div>
@@ -665,7 +665,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
 
             <div style={{ marginTop: "14px", display: "flex", alignItems: "center", gap: "12px" }}>
               <ActionButton
-                style={{ padding: "10px 16px", fontSize: "0.9em" }}
+                style={{ padding: "10px 16px", fontSize: FONT.body }}
                 onClick={async () => {
                   const ok = await confirmAction(
                     t("清理下载缓存？"),
@@ -682,7 +682,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
               >
                 {t('清理下载缓存')}
               </ActionButton>
-              <span style={{ fontSize: "0.84em", opacity: 0.5 }}>
+              <span style={{ fontSize: FONT.small, opacity: 0.5 }}>
                 {t('删除残留的断点续传状态与临时文件（不影响已装游戏）')}
               </span>
             </div>
@@ -695,7 +695,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
           <Group>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
               <div>
-                <div style={{ fontSize: "0.8em", opacity: 0.55, marginBottom: "8px" }}>{t('默认安装目录')}</div>
+                <div style={{ fontSize: FONT.caption, opacity: 0.55, marginBottom: "8px" }}>{t('默认安装目录')}</div>
                 <Dropdown
                   rgOptions={dirs.map((d) => ({ data: d.path, label: d.label }))}
                   selectedOption={settings.install_dir || (dirs.length ? dirs[0].path : "")}
@@ -706,7 +706,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 />
               </div>
               <div>
-                <div style={{ fontSize: "0.8em", opacity: 0.55, marginBottom: "8px" }}>{t('游戏名语言')}</div>
+                <div style={{ fontSize: FONT.caption, opacity: 0.55, marginBottom: "8px" }}>{t('游戏名语言')}</div>
                 <Dropdown
                   rgOptions={LOCALE_OPTIONS.map((o) => ({ ...o, label: t(o.label) }))}
                   selectedOption={settings.title_locale || "auto"}
@@ -714,7 +714,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 />
               </div>
               <div>
-                <div style={{ fontSize: "0.8em", opacity: 0.55, marginBottom: "8px" }}>{t("界面语言")}</div>
+                <div style={{ fontSize: FONT.caption, opacity: 0.55, marginBottom: "8px" }}>{t("界面语言")}</div>
                 <Dropdown
                   rgOptions={[
                     { data: "auto", label: t("跟随 Steam") },
@@ -730,7 +730,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 />
               </div>
               <div>
-                <div style={{ fontSize: "0.8em", opacity: 0.55, marginBottom: "8px" }}>{t("中文名来源")}</div>
+                <div style={{ fontSize: FONT.caption, opacity: 0.55, marginBottom: "8px" }}>{t("中文名来源")}</div>
                 <ToggleField
                   label={t("用 Steam 商店补全")}
                   description={t("Epic 没有中文名时，尝试取 Steam 商店的官方中文名")}
@@ -741,7 +741,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
             </div>
 
             <div style={{ marginTop: "14px", maxWidth: "640px" }}>
-              <div style={{ fontSize: "0.8em", opacity: 0.55, marginBottom: "8px" }}>
+              <div style={{ fontSize: FONT.caption, opacity: 0.55, marginBottom: "8px" }}>
                 {t('自定义路径（目录不存在会自动创建）')}
               </div>
               {/* 按钮要和输入框居中对齐：以前整行 `alignItems: flex-end`，而 TextField 会在
@@ -755,12 +755,12 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                   />
                   {/* 示例不放 TextField 的 label：Steam 会把 label 转大写，
                       Linux 路径大小写敏感，示例会被显示成 /RUN/MEDIA/...（审计 V6）。 */}
-                  <div style={{ fontSize: "0.78em", opacity: 0.45, marginTop: "6px" }}>
+                  <div style={{ fontSize: FONT.caption, opacity: 0.45, marginTop: "6px" }}>
                     {t("例如 /run/media/deck/MySD/EpicGames")}
                   </div>
                 </div>
                 <ActionButton
-                  style={{ padding: "10px 18px", fontSize: "0.9em" }}
+                  style={{ padding: "10px 18px", fontSize: FONT.body }}
                   onClick={applyCustomPath}
                   disabled={savingPath}
                 >
@@ -788,7 +788,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
           <Group>
             <NavRow level="maintenance" style={{ gap: "10px", flexWrap: "wrap" }}>
               <ActionButton
-                style={{ padding: "10px 16px", fontSize: "0.9em" }}
+                style={{ padding: "10px 16px", fontSize: FONT.body }}
                 onClick={async () => {
                   const r = await exportLogs();
                   if (!r.ok) {
@@ -800,13 +800,13 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                       strTitle={t("诊断日志")}
                       strDescription={
                         <div>
-                          <div style={{ fontSize: "0.85em", opacity: 0.7, marginBottom: "8px" }}>
+                          <div style={{ fontSize: FONT.small, opacity: 0.7, marginBottom: "8px" }}>
                             {t("日志已导出到:")}{r.path || t("（写入失败）")}
                           </div>
                           <div
                             style={{
                               fontFamily: "monospace",
-                              fontSize: "0.8em",
+                              fontSize: FONT.caption,
                               maxHeight: "46vh",
                               overflowY: "auto",
                               whiteSpace: "pre-wrap",
@@ -828,7 +828,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 {t('导出诊断日志')}
               </ActionButton>
               <ActionButton
-                style={{ padding: "10px 16px", fontSize: "0.9em" }}
+                style={{ padding: "10px 16px", fontSize: FONT.body }}
                 onClick={async () => {
                   const r = await installLegendary();
                   done(r.ok ? t("Legendary 已就绪") : t("安装失败"), r.ok ? r.version ?? "" : r.error ?? "");
@@ -837,7 +837,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 {t('重新安装 Legendary')}
               </ActionButton>
               <ActionButton
-                style={{ padding: "10px 16px", fontSize: "0.9em" }}
+                style={{ padding: "10px 16px", fontSize: FONT.body }}
                 onClick={async () => {
                   const e = await checkEnvironment();
                   done(
@@ -855,7 +855,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 style={{ gap: "10px", marginTop: "12px", flexWrap: "wrap", alignItems: "center" }}
               >
                 <ActionButton
-                  style={{ padding: "9px 16px", fontSize: "0.88em" }}
+                  style={{ padding: "9px 16px", fontSize: FONT.small }}
                   onClick={() =>
                     void openUrl(
                       updateInfo.url || "https://github.com/AvalonO98/EpicDeck/releases/latest"
@@ -864,7 +864,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
                 >
                   <FaRedo /> {t("有新版本")} {updateInfo.latest}
                 </ActionButton>
-                <span style={{ fontSize: "0.85em", opacity: 0.7 }}>
+                <span style={{ fontSize: FONT.small, opacity: 0.7 }}>
                   {tf("当前 {0}，点左侧在 Steam 里打开下载页", PLUGIN_VERSION)}
                 </span>
               </NavRow>
@@ -876,7 +876,7 @@ export function SettingsTab({ onGoLogin }: { onGoLogin: () => void }) {
             <div
               tabIndex={0}
               className="ed-info"
-              style={{ marginTop: "12px", fontSize: "0.8em", opacity: 0.85 }}
+              style={{ marginTop: "12px", fontSize: FONT.caption, opacity: 0.85 }}
             >
               {tf("Legendary {0} · 插件 {1} · 数据目录 ~/homebrew/settings/EpicDeck",
                 env.legendary || t("未知版本"), PLUGIN_VERSION)}
