@@ -569,7 +569,9 @@ export function StatBlock({
       className="ed-group"
       style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px", minWidth: 0 }}
     >
-      <div style={{ fontSize: "0.84em", letterSpacing: "0.06em", opacity: 0.55, textTransform: "uppercase" }}>
+      {/* 没有 `text-transform: uppercase`：中文标签本来不受影响，但混排的
+          "加入 Steam" 会被渲染成 "加入 STEAM"，和详情页按钮的写法不一致（审计 V10）。 */}
+      <div style={{ fontSize: "0.84em", letterSpacing: "0.06em", opacity: 0.55 }}>
         {label}
       </div>
       <div style={{ fontSize: "1.45em", fontWeight: 700, color: accent ?? "#fff", lineHeight: 1.15 }}>

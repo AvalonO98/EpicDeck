@@ -960,9 +960,12 @@ export function FullScreenPage() {
       onGamepadDirection={onRootDirection}
       actionDescriptionMap={{
         [GamepadButton.CANCEL]: t("返回"),
-        // 详情页没有分页，L1/R1 只切标签；提示条要是还写「上一页」会误导（审计 V11）。
-        [GamepadButton.BUMPER_LEFT]: detail ? t("上一个标签") : t("上一页 / 上一个标签"),
-        [GamepadButton.BUMPER_RIGHT]: detail ? t("下一个标签") : t("下一页 / 下一个标签"),
+        // 只有库页有分页：详情/下载/设置里 L1/R1 都是切标签，写「上一页」会误导
+        // （审计 V11，之前只改了详情页）。
+        [GamepadButton.BUMPER_LEFT]:
+          tab === "library" && !detail ? t("上一页 / 上一个标签") : t("上一个标签"),
+        [GamepadButton.BUMPER_RIGHT]:
+          tab === "library" && !detail ? t("下一页 / 下一个标签") : t("下一个标签"),
       }}
       style={{
         display: "flex",
