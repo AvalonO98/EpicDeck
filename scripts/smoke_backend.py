@@ -81,6 +81,47 @@ async def run():
     check("every frontend callable exists on Plugin (%d)" % len(_names),
           not _absent, ", ".join(_absent))
 
+    # -- add_to_steam must not wait for cover downloads ----------------
+    # `_apply_artwork` is four CDN downloads (25 s timeout each); awaiting it
+    # held the UI on "正在添加…" for ~50 s when the CDN stalled (2026-12-22).
+    class _FakeSteam:
+        def __init__(self):
+            self.icons = None
+        def find_by_exe(self, exe):
+            return None
+        def add_game(self, app_name, exe, title="", icon="", launch_options=""):
+            return 424242
+        def set_icons(self, mapping):
+            self.icons = mapping
+
+    import time as _time
+    class _FakeLegendary:
+        def _resolve(self):
+            return "/usr/bin/legendary"
+        def installed_platform(self, app_name):
+            return "Linux"
+    _slow = {}
+    _orig_steam, _orig_art = getattr(plugin, "steam", None), plugin._apply_artwork
+    _orig_leg = plugin.legendary
+    async def _slow_art(app_name, appid):
+        await asyncio.sleep(0.35)
+        _slow["done"] = appid
+        return {"icon": "/tmp/icon.png", "written": 0}
+    _fake = _FakeSteam()
+    plugin.steam, plugin._apply_artwork, plugin.legendary = _fake, _slow_art, _FakeLegendary()
+    try:
+        _t0 = _time.time()
+        _got = await plugin._add_to_steam("arttest", "Art Test")
+        _dt = _time.time() - _t0
+        check("add_to_steam returns before artwork finishes",
+              _got == 424242 and _dt < 0.25 and "done" not in _slow, "%.2fs" % _dt)
+        await asyncio.sleep(0.6)
+        check("background artwork still completes",
+              _slow.get("done") == 424242 and _fake.icons == {424242: "/tmp/icon.png"},
+              "%s %s" % (_slow, _fake.icons))
+    finally:
+        plugin.steam, plugin._apply_artwork, plugin.legendary = _orig_steam, _orig_art, _orig_leg
+
     # -- language ------------------------------------------------------
     zh = await plugin.get_ui_language()
     check("language defaults to zh without Steam", zh.get("lang") == "zh", str(zh))

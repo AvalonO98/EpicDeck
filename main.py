@@ -366,6 +366,9 @@ class Plugin:
         # app_name set of installs being soft-paused (vs cancelled outright);
         # the _run() cancellation handler checks this to emit the right state.
         self._pausing = set()
+        # Background artwork tasks kicked off by add_to_steam (kept referenced
+        # so the event loop cannot garbage-collect one mid-download).
+        self._artwork_tasks = set()
         # app_name -> the folder legendary actually chose for this install
         # ("Install path: ..." in its log). Needed by "cancel and delete":
         # legendary names the folder after the *title* (DREDGEmKMzx), so
@@ -2884,13 +2887,31 @@ class Plugin:
             # prefix the user already had).
             launch_options=self._launch_options_for(app_name),
         )
+        # Artwork is four network downloads from Epic's CDN (25 s timeout per
+        # image). Awaiting it here held "添加到 Steam" on 正在添加… for ~50 s
+        # whenever the CDN stalled, even though the shortcut was already in
+        # shortcuts.vdf. Run it detached: the button returns now, covers land
+        # when the network answers (and the redirect icon is the bundled
+        # icon.png until then).
+        try:
+            tasks = getattr(self, "_artwork_tasks", None)
+            if tasks is None:
+                tasks = self._artwork_tasks = set()
+            task = asyncio.create_task(self._apply_artwork_background(app_name, written))
+            tasks.add(task)
+            task.add_done_callback(tasks.discard)
+        except Exception as e:  # noqa: BLE001 - decoration must not break this
+            decky.logger.warning("artwork scheduling failed: %s", e)
+        return written
+
+    async def _apply_artwork_background(self, app_name: str, appid: int):
+        """Fill the grid art for a shortcut that was just registered."""
         try:
             art = await self._apply_artwork(app_name, appid)
             if art.get("icon"):
-                self.steam.set_icons({written: art["icon"]})
-        except Exception as e:  # noqa: BLE001 - decoration must not break this
+                self.steam.set_icons({appid: art["icon"]})
+        except Exception as e:  # noqa: BLE001
             decky.logger.warning("artwork after shortcut failed: %s", e)
-        return written
 
     def _steam_icon(self) -> str:
         """Absolute path to the icon Steam should show for our shortcuts.
