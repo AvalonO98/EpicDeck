@@ -218,6 +218,12 @@
 A 能切换筛选与开关；L1/R1（同一回调）切 tab / 翻页后焦点落点正确。
 
 报告与截图在 `docs/hmi-2026-12-22/`（`report.md` + `trace.json` + 6 张图）。
+
+**补充（19:25，用户反馈）**：库页搜索框上 ←/→ 出不去（原记为观察项 O1，改判为 **D4 / P1**）。
+实测：空框与"有文字、光标在首/尾"时左右都停在输入框；↑/↓ 可离开（设置 tab / 下方控件）；
+绕过判断 `__epicdeckNavRC(11/12)` 能到「未安装 137」/「字母 A → Z」。根因是
+`onRootDirection` 对 INPUT/TEXTAREA 的 ←/→ 无条件 `return`，没看 caret 是否已在边界；
+建议按 `selectionStart/End` 边界判断，等确认后修。设置页「自定义路径」输入框同样受影响（右边是「保存路径」）。
 新增工具：`scripts/hmi_check.py`（自动断言）、`scripts/hmi_walk.py`（手工走查）、
 `scripts/hmi_probe.js`（探针）。
 
