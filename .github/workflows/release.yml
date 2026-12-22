@@ -21,10 +21,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Version comes from package.json `packageManager`; setting it here too
+      # made the action fail with "Multiple versions of pnpm specified"
+      # (action config 9 vs packageManager pnpm@9.15.9).
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -78,10 +79,11 @@ jobs:
           print(f"package.json version synced to {v}")
           PY
 
+      # Version comes from package.json `packageManager`; setting it here too
+      # made the action fail with "Multiple versions of pnpm specified"
+      # (action config 9 vs packageManager pnpm@9.15.9).
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - name: Setup Node
         uses: actions/setup-node@v4
