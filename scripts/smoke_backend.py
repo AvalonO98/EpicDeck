@@ -4,8 +4,10 @@ A stub `decky` module lets main.py import on Windows, so typos inside the new
 backend paths surface here instead of on the device.
 """
 import asyncio
+import io
 import json
 import os
+import re
 import sys
 import tempfile
 import types
@@ -65,6 +67,19 @@ async def run():
 
     def check(name, cond, detail=""):
         rows.append((name, bool(cond), detail))
+
+    # -- frontend/backend contract ------------------------------------
+    # A method deleted while editing a neighbouring block turns into
+    # "'Plugin' object has no attribute 'get_lsfg'" only when the user clicks,
+    # so it can live in a release unnoticed (beta.17 shipped without
+    # get_lsfg / set_lsfg / add_to_steam for exactly this reason).
+    _api = io.open(os.path.join(ROOT, "src", "api.ts"), encoding="utf-8").read()
+    _names = list(dict.fromkeys(
+        re.findall(r'callable<[\s\S]*?>\s*\(\s*"([a-z0-9_]+)"\s*\)', _api)
+    ))
+    _absent = [n for n in _names if not hasattr(main.Plugin, n)]
+    check("every frontend callable exists on Plugin (%d)" % len(_names),
+          not _absent, ", ".join(_absent))
 
     # -- language ------------------------------------------------------
     zh = await plugin.get_ui_language()
@@ -253,18 +268,20 @@ async def run():
     # -- protondb ------------------------------------------------------
     first = await plugin.get_protondb("051eaac0842c46d7a5a62858ad534d5a")
     check("protondb returns ok flag", "ok" in first, str(first.get("reason") or first.get("tier")))
-    if not first.get("ok"):
-        second = await plugin.get_protondb("051eaac0842c46d7a5a62858ad534d5a")
+    second = await plugin.get_protondb("051eaac0842c46d7a5a62858ad534d5a")
+    cached_map = await plugin.get_protondb_cached(["051eaac0842c46d7a5a62858ad534d5a"])
+    # Exactly one check per branch: the old code emitted two on the offline
+    # path and one online, which is why the total wobbled between 98/99 (and
+    # later 112/113) depending on whether this machine had network.
+    if first.get("ok"):
+        check("a successful lookup is cached", bool(cached_map), str(cached_map))
+        check("a second lookup reuses the cached tier", second.get("tier") == first.get("tier"), str(second.get("tier")))
+    else:
         check(
             "failed protondb lookup is suppressed (negative cache)",
             second.get("reason") == "recent failure",
             str(second.get("reason")),
         )
-    cached_map = await plugin.get_protondb_cached(["051eaac0842c46d7a5a62858ad534d5a"])
-    if first.get("ok"):
-        # Network was reachable: the tier must be cached, not dropped.
-        check("a successful lookup is cached", bool(cached_map), str(cached_map))
-    else:
         check("cached map has no tier for a failed lookup", cached_map == {}, str(cached_map))
 
     # -- cloud saves ---------------------------------------------------

@@ -3438,6 +3438,57 @@ class Plugin:
         merged, _ = merge_launch_options(existing, self._own_launch_args(app_name))
         return merged
 
+    async def get_lsfg(self, app_name: str = ""):
+        """LSFG-VK frame-gen state: global default + per-game override."""
+        per_game = self.config.get("lsfg") or {}
+        has_own = isinstance(per_game, dict) and app_name in per_game
+        # Whether `~/lsfg` exists on this machine at all (the Decky LSFG-VK
+        # plugin creates it); the frontend hides the toggle when it is absent.
+        lsfg_available = os.path.isfile(os.path.expanduser("~/lsfg"))
+        return {
+            "ok": True,
+            "available": lsfg_available,
+            "default": bool(self.config.get("lsfg_default", False)),
+            "enabled": self._lsfg_enabled(app_name) if app_name else False,
+            "own": has_own,
+        }
+
+    async def set_lsfg(self, app_name: str, enabled: bool):
+        """Set the per-game LSFG override (empty app_name = the global default)."""
+        if not app_name:
+            self.config.set("lsfg_default", bool(enabled))
+        else:
+            per_game = self.config.get("lsfg") or {}
+            if not isinstance(per_game, dict):
+                per_game = {}
+            per_game[app_name] = bool(enabled)
+            self.config.set("lsfg", per_game)
+
+        # Rewrite the launcher script(s) so the change takes effect on the
+        # next launch. Empty app_name = flip every game's script.
+        try:
+            if app_name:
+                await self._ensure_launcher_script(app_name)
+            else:
+                self._sync_launcher_scripts()
+        except Exception as e:
+            decky.logger.warning("launcher rewrite failed for lsfg: %s", e)
+            return {"ok": True, "warning": str(e)}
+        return {"ok": True, "enabled": bool(enabled)}
+
+    async def add_to_steam(self, app_name: str):
+        try:
+            appid = await self._add_to_steam(app_name, await self._installed_title(app_name))
+            return {"ok": True, "appid": appid}
+        except (SteamError, LegendaryError) as e:
+            return {"ok": False, "error": str(e)}
+        except OSError as e:
+            # Disk full / read-only mount / a file squatting on launchers: an
+            # escaping OSError rejects the Decky call, the UI's `finally` never
+            # runs and the button stays on "正在添加…" forever.
+            decky.logger.error("add_to_steam %s: %s", app_name, e)
+            return {"ok": False, "error": "写入失败: %s" % e}
+
     async def remove_from_steam(self, app_name: str):
         try:
             removed = self.steam.remove_by_exe(self._launcher_script_path(app_name))

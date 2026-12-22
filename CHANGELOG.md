@@ -15,7 +15,7 @@
 安装/卸载语义、架构、callable 清单的改动，都要落到 README 对应章节
 （尤其是「当前版本」一行、`数据放在哪`、`架构`、`常见问题`）。
 
-## [0.9.5] - 2026-11-09（未发布；当前测试包 0.9.5-beta.18）
+## [0.9.5] - 2026-11-09（未发布；当前测试包 0.9.5-beta.19）
 
 ### 批次 1：下载链路（审计 3.1–3.5 / 2.5）
 
@@ -201,6 +201,37 @@
 - **诊断**：新增 `window.__epicdeckDiag()`，一次取齐 `__epicdeckDirLog`（方向事件是否到达）、
   `__epicdeckNavLog`（每次按键结果，失败时附 `describeRows()` 行模型快照）、
   `__epicdeckFocusLog`（焦点争夺）。以后遇到"某个方向没反应"，先看第一份有没有那条记录。
+
+### 修回被误删的三个公开方法（2026-12-22，0.9.5-beta.19）
+
+`a2af3ca`（启动参数写入 LaunchOptions）重写 main.py 里"启动选项"那一段时，把夹在同一段里的
+**三个公开方法一起删了**：`get_lsfg`、`set_lsfg`、`add_to_steam`。日志里的表现是
+
+```
+[loader][ERROR]: Method get_lsfg of plugin EpicDeck (v0.9.5-beta.18) failed:
+Exception: 'Plugin' object has no attribute 'get_lsfg'
+[loader][ERROR]: Method add_to_steam of plugin EpicDeck (v0.9.5-beta.18) failed:
+Exception: 'Plugin' object has no attribute 'add_to_steam'
+```
+
+影响（beta.17/18 两版）：详情页每次打开都调 `get_lsfg` → 帧生成开关不显示（13 次报错）；
+「添加到 Steam」按钮点了报错（2 次）。其余功能不受影响。
+
+修复：从 `a2af3ca^` 原样取回三段实现，放在 `remove_from_steam` 之前；
+前后端公开方法集合现在与改动前逐一对齐（0 差异）。
+
+补了一条守卫：`smoke_backend.py` 解析 `src/api.ts` 里的 `callable<...>("name")`，
+要求每个名字都在 `Plugin` 上存在（当前 45 个）。这类"删邻居时带走一个方法"只有等用户点到
+才会暴露，这条能在离线就红。
+
+顺带解开了一个老疑问：smoke 的条数会在 **112/113**（以前是 98/99）之间变。原因是
+ProtonDB 那几条断言按"能不能联网"分两支写，联网那条少一个 check。现在两支都各出两条，
+总数稳定 **113/113**，不再受网络影响。
+
+实机验证（beta.19，设备 192.168.1.114 段）：
+- 打开详情页 → 日志里不再有 `get_lsfg` 报错，插帧开关正常显示；
+- 「从 Steam 移除」→「添加到 Steam」→ 快捷方式恢复（appid 3921259791 不变）、无报错；
+- 切换插帧开关 → `set_lsfg` 写入配置、重写启动脚本，无报错（测完已还原原始配置）。
 
 ### 导航走查工具（2026-12-02）
 
