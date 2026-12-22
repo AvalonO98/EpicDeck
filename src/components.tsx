@@ -112,6 +112,23 @@ export const GLOBAL_CSS = `
   border-color: rgba(255, 92, 92, 0.5);
   color: ${COLOR.danger};
 }
+/* 聚焦必须排在 [data-primary] / [data-danger] 之后并多带一个属性选择器：
+   以前同权重、基础色写在后面，把聚焦背景盖掉了——主按钮只剩"文字变深色"
+   （对比度更差），危险按钮几乎看不出变化（HMI 测试 D2 / D3）。 */
+.ed-action[data-primary="true"].gpfocus,
+.ed-action[data-primary="true"].ed-focus {
+  background: linear-gradient(135deg, #5aa2ff 0%, #8b7dff 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(74,163,255,0.85), 0 8px 20px rgba(0,0,0,0.45);
+}
+.ed-action[data-danger="true"].gpfocus,
+.ed-action[data-danger="true"].ed-focus {
+  background: rgba(255, 92, 92, 0.32);
+  border-color: ${COLOR.accent};
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(74,163,255,0.75), 0 8px 20px rgba(0,0,0,0.45);
+}
 .ed-action[data-disabled="true"] {
   opacity: 0.42;
 }
@@ -215,10 +232,20 @@ textarea.ed-focus,
   background: rgba(255,255,255,0.045);
   border: 1px solid rgba(255,255,255,0.07);
 }
+/* 翻页箭头的底色/边框以前写在内联 style 里，压住了 .ed-pager.gpfocus，聚焦前后
+   完全一样（HMI 测试 D1）。把基础外观挪到这里，聚焦态才能生效。 */
+.ed-pager {
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+}
 .ed-pager.gpfocus,
 .ed-pager.ed-focus {
-  background: rgba(255,255,255,0.22);
-  color: #fff;
+  background: ${COLOR.accent};
+  border-color: ${COLOR.accent};
+  color: #04121f;
+  box-shadow: 0 0 0 2px rgba(74,163,255,0.55);
 }
 @keyframes ed-fade-in {
   from { opacity: 0; transform: translateY(6px); }

@@ -109,6 +109,16 @@ class Run:
         press(ch)
         s = snap()
         act = s.get("active") or {}
+        if act.get("clipped"):
+            # A scroll that is still settling 0.28s after the press can read as
+            # "clipped" for a frame (seen once on the detail page while async
+            # content shifted the row). Look again once before calling it a bug;
+            # a real clip stays clipped.
+            time.sleep(0.25)
+            s2 = snap()
+            if not (s2.get("active") or {}).get("clipped"):
+                s = s2
+                act = s.get("active") or {}
         painted = s.get("paintedRings") or []
         row = {
             "case": case, "key": ch, "label": (act.get("label") or "")[:30],
@@ -140,6 +150,20 @@ class Run:
         for ch in seq.replace(" ", ""):
             self.step(case, ch, note)
         return self.rows[-1] if self.rows else None
+
+    def check(self, case, ch, expect, note="", stay=False):
+        """Press a key and assert where the focus ends up.
+
+        `stay=True` marks a move that is *expected* to leave focus in place
+        (typing in a text box), so the summary does not list it as a dead key.
+        """
+        row = self.step(case, ch, note)
+        if stay:
+            row["expectedStay"] = True
+        if not expect(row):
+            self.issues.append({"case": case, "key": ch, "label": row["label"],
+                                "problems": ["expected: " + note]})
+        return row
 
     def recover(self):
         """Nudge the page back from a lost-focus state (activeElement = body)."""
@@ -178,6 +202,10 @@ def wait_detail():
 
 def main():
     upload()
+    # A lit screensaver swallows every injected key, which looks exactly like
+    # "the whole UI stopped responding" (199 empty steps on a sleeping Deck).
+    ssh("python3 /tmp/cdp_wake.py >/dev/null 2>&1")
+    time.sleep(0.8)
     run = Run()
     out_json = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
 
@@ -214,7 +242,14 @@ def main():
     chip_click("全部")
     run.to_header()
     run.walk("D.filter", "d", "to toolbar")
-    run.walk("D.filter", "ll", "to first chips")
+    # Find a filter chip by name: where `d` lands depends on which header tab was
+    # last focused, and once the search box stopped trapping the cursor, two
+    # lefts from the pager can stop at the search box instead of a chip. Guessing
+    # a fixed count had the test press A on the sort dropdown and open its menu.
+    for _ in range(6):
+        if (snap().get("active") or {}).get("label", "").startswith("全部"):
+            break
+        run.step("D.filter", "l", "toward the first chip")
     run.step("D.filter", "a", "activate focused chip")
     time.sleep(0.8)
     run.step("D.filter", "r", "move to next chip")
@@ -288,8 +323,52 @@ def main():
                      "leaked": len(s.get("leaked") or []), "clipped": None, "inView": True, "rect": None,
                      "note": "page flip", "moved": True})
 
+    # -- I. search box is not a focus trap (HMI D4) ------------------------
+    goto("library")
+    chip_click("全部")
+    run.to_header()
+    run.walk("I.search", "d", "down into the toolbar")
+    for _ in range(4):
+        if (snap().get("active") or {}).get("tag") == "INPUT":
+            break
+        run.step("I.search", "r", "toward the search box")
+    run.check("I.search", "l", lambda r: "未安装" in r["label"],
+              "empty box: left leaves to 未安装")
+    run.check("I.search", "r", lambda r: r["label"] == "input",
+              "right returns to the search box")
+    run.check("I.search", "r", lambda r: "字母" in r["label"],
+              "empty box: right leaves to 排序")
+    run.check("I.search", "l", lambda r: r["label"] == "input",
+              "left returns to the search box")
+
+    # Text in the box: arrows still belong to the caret, except at its edges.
+    js("(() => { const i = document.querySelector('.ed-surface input'); if (!i) return 'no'; "
+       "const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; "
+       "set.call(i, 'abc'); i.dispatchEvent(new Event('input', { bubbles: true })); "
+       "i.focus(); i.setSelectionRange(2, 2); return 'ok'; })()")
+    time.sleep(0.4)
+    run.check("I.search", "l", lambda r: r["label"] == "input",
+              "caret mid-text: left stays in the box", stay=True)
+    js("(() => { const i = document.querySelector('.ed-surface input'); i.focus(); i.setSelectionRange(0, 0); return 'ok'; })()")
+    time.sleep(0.2)
+    run.check("I.search", "l", lambda r: "未安装" in r["label"],
+              "caret at start: left leaves")
+    run.check("I.search", "r", lambda r: r["label"] == "input",
+              "back to the search box")
+    js("(() => { const i = document.querySelector('.ed-surface input'); i.focus(); i.setSelectionRange(3, 3); return 'ok'; })()")
+    time.sleep(0.2)
+    run.check("I.search", "r", lambda r: "字母" in r["label"],
+              "caret at end: right leaves")
+    # Put the library back the way we found it (empty query).
+    js("(() => { const i = document.querySelector('.ed-surface input'); if (!i) return 'no'; "
+       "i.focus(); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; "
+       "set.call(i, ''); i.dispatchEvent(new Event('input', { bubbles: true })); return 'ok'; })()")
+    time.sleep(0.6)
+
     # -- summary ----------------------------------------------------------
-    dead = [r for r in run.rows if not r.get("moved") and r["key"] not in ("check", "R1")]
+    dead = [r for r in run.rows
+            if not r.get("moved") and r["key"] not in ("check", "R1")
+            and not r.get("expectedStay")]
     print("steps=%d issues=%d dead=%d leaked_classes=%d" % (len(run.rows), len(run.issues), len(dead), run.leaks))
     for b in run.issues:
         print("  !! %-12s %s  %-28s %s" % (b["case"], b["key"], b["label"][:28], "; ".join(b["problems"])))

@@ -26,11 +26,11 @@ export function Pager({
   onPrev: () => void;
   onNext: () => void;
 }) {
+  // No `background` / `border` here: inline styles beat `.ed-pager.gpfocus`,
+  // which left the arrow with no visible focus state (HMI D1). Both live in the
+  // `.ed-pager` rule in components.tsx now.
   const btn: CSSProperties = {
     padding: "5px 10px",
-    borderRadius: "8px",
-    background: "rgba(255,255,255,0.07)",
-    border: "1px solid rgba(255,255,255,0.1)",
     fontSize: FONT.small,
     display: "flex",
     alignItems: "center",

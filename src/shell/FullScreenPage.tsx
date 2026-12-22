@@ -545,11 +545,38 @@ export function FullScreenPage() {
     } catch {
       /* diagnostics only */
     }
-    // 左右键留给输入框移动光标；**上下必须由我们接管**——放行给 Steam 会按它
+    // 左右键在输入框里默认留给光标；**上下必须由我们接管**——放行给 Steam 会按它
     // 自己的 DOM 顺序跳（搜索框里按"下"曾落到最右边的翻页键，审计 1.10）。
     // moveFocus 从输入框本身出发，几何位置照样能算出正下方的控件。
-    if (focused0 && /^(INPUT|TEXTAREA|SELECT)$/.test(focused0.tagName)) {
-      if (button === DIR_LEFT || button === DIR_RIGHT) return;
+    //
+    // 但"让给光标"只在光标还能动时成立：空输入框的 caret 0 既是开头也是结尾，
+    // 光标在开头按 ← / 在末尾按 → 同样无处可去。以前无条件 return，把搜索框
+    // 变成了左右出不去、只能上下的焦点陷阱（HMI 测试 D4）。现在只有光标不在
+    // 边界（或选区未折叠）时才 return；在边界就继续走几何导航，移动成功后末尾
+    // 的 preventDefault 会拦住 Steam 的二次处理。
+    if (focused0) {
+      const tag = focused0.tagName;
+      if (tag === "SELECT") {
+        // 下拉的左右是"改选项"，永远留给它自己。
+        if (button === DIR_LEFT || button === DIR_RIGHT) return;
+      } else if (tag === "INPUT" || tag === "TEXTAREA") {
+        const el = focused0 as HTMLInputElement;
+        const type = (tag === "INPUT" ? el.type || "text" : "textarea").toLowerCase();
+        const textLike =
+          tag === "TEXTAREA" ||
+          !/^(checkbox|radio|range|button|submit|reset|file|color|image|hidden)$/.test(type);
+        if (!textLike) {
+          // 勾选框 / 滑条等非文本 input：左右是"改值"，交回给控件。
+          if (button === DIR_LEFT || button === DIR_RIGHT) return;
+        } else if (button === DIR_LEFT || button === DIR_RIGHT) {
+          const value = el.value || "";
+          const start = el.selectionStart ?? 0;
+          const end = el.selectionEnd ?? 0;
+          const atEdge =
+            start === end && (button === DIR_LEFT ? start === 0 : end === value.length);
+          if (!atEdge) return; // 光标还有地方可走，留给 Steam 挪光标
+        }
+      }
     }
 
     // One press can arrive twice (stick + d-pad synthesis); ignore the echo.
