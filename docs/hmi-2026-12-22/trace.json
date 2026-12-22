@@ -1,0 +1,2329 @@
+{
+ "rows": [
+  {
+   "case": "nav.toHeader",
+   "key": "u",
+   "label": "button",
+   "cls": "ed-pager Panel Focusable gpfocus gpfocuswithin",
+   "painted": 0,
+   "ringSame": false,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 803,
+    "y": 94,
+    "w": 35,
+    "h": 25
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "nav.toHeader",
+   "key": "u",
+   "label": "刷新",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 45,
+    "w": 79,
+    "h": 38
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "r",
+   "label": "返回",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 16,
+    "y": 45,
+    "w": 79,
+    "h": 38
+   },
+   "note": "right across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "r",
+   "label": "游戏库",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 103,
+    "y": 45,
+    "w": 98,
+    "h": 38
+   },
+   "note": "right across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "r",
+   "label": "下载",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 209,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "right across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "r",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "right across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "r",
+   "label": "刷新",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 45,
+    "w": 79,
+    "h": 38
+   },
+   "note": "right across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "l",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "left across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "l",
+   "label": "下载",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 209,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "left across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "l",
+   "label": "游戏库",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 103,
+    "y": 45,
+    "w": 98,
+    "h": 38
+   },
+   "note": "left across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "l",
+   "label": "返回",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 16,
+    "y": 45,
+    "w": 79,
+    "h": 38
+   },
+   "note": "left across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "A.header",
+   "key": "l",
+   "label": "刷新",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 45,
+    "w": 79,
+    "h": 38
+   },
+   "note": "left across top tabs (wrap)",
+   "moved": true
+  },
+  {
+   "case": "B.toolbar",
+   "key": "d",
+   "label": "button",
+   "cls": "ed-pager Panel Focusable gpfocus gpfocuswithin",
+   "painted": 0,
+   "ringSame": false,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 803,
+    "y": 94,
+    "w": 35,
+    "h": 25
+   },
+   "note": "down into filter row",
+   "moved": true
+  },
+  {
+   "case": "B.toolbar",
+   "key": "l",
+   "label": "字母 A → Z",
+   "cls": "NpNHKlakUCs- DialogButton _DialogLayout Second",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 540,
+    "y": 86,
+    "w": 152,
+    "h": 40
+   },
+   "note": "left across filters",
+   "moved": true
+  },
+  {
+   "case": "B.toolbar",
+   "key": "l",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "left across filters",
+   "moved": true
+  },
+  {
+   "case": "B.toolbar",
+   "key": "l",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "left across filters",
+   "moved": false
+  },
+  {
+   "case": "B.toolbar",
+   "key": "l",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "left across filters",
+   "moved": false
+  },
+  {
+   "case": "B.toolbar",
+   "key": "r",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "right across filters/search/sort",
+   "moved": false
+  },
+  {
+   "case": "B.toolbar",
+   "key": "r",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "right across filters/search/sort",
+   "moved": false
+  },
+  {
+   "case": "B.toolbar",
+   "key": "r",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "right across filters/search/sort",
+   "moved": false
+  },
+  {
+   "case": "B.toolbar",
+   "key": "r",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "right across filters/search/sort",
+   "moved": false
+  },
+  {
+   "case": "B.toolbar",
+   "key": "r",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "right across filters/search/sort",
+   "moved": false
+  },
+  {
+   "case": "nav.toHeader",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "nav.toTile",
+   "key": "d",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "nav.toTile",
+   "key": "d",
+   "label": "重试",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 778,
+    "y": 145,
+    "w": 47,
+    "h": 27
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "nav.toTile",
+   "key": "d",
+   "label": "《Evoland》传奇版 866 MB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 678,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "r",
+   "label": "纪念碑谷（Monument Valley） 需外部启",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 14,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "right across a row (wrap)",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "r",
+   "label": "巨人杀手：暗黑之潮 25.8 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 180,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "right across a row (wrap)",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "r",
+   "label": "猎人：荒野的召唤 123.0 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 346,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "right across a row (wrap)",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "r",
+   "label": "六月衷曲 2.9 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 512,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "right across a row (wrap)",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "r",
+   "label": "漫威争锋 96.3 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 678,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "right across a row (wrap)",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "r",
+   "label": "双点医院 8.5 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 14,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "right across a row (wrap)",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "l",
+   "label": "生化奇兵2 重制版 20.1 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 678,
+    "y": 385,
+    "w": 162,
+    "h": 91
+   },
+   "note": "left across a row",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "l",
+   "label": "生化奇兵：无限 传承版 44.3 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 512,
+    "y": 385,
+    "w": 162,
+    "h": 91
+   },
+   "note": "left across a row",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "d",
+   "label": "生化奇兵：无限 传承版 44.3 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 512,
+    "y": 385,
+    "w": 162,
+    "h": 91
+   },
+   "note": "down one row",
+   "moved": false
+  },
+  {
+   "case": "C.grid",
+   "key": "d",
+   "label": "生化奇兵：无限 传承版 44.3 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 512,
+    "y": 385,
+    "w": 162,
+    "h": 91
+   },
+   "note": "down to last row",
+   "moved": false
+  },
+  {
+   "case": "C.grid",
+   "key": "d",
+   "label": "生化奇兵：无限 传承版 44.3 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 512,
+    "y": 385,
+    "w": 162,
+    "h": 91
+   },
+   "note": "down to last row",
+   "moved": false
+  },
+  {
+   "case": "C.grid",
+   "key": "u",
+   "label": "全境封锁2 79.8 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 512,
+    "y": 290,
+    "w": 162,
+    "h": 91
+   },
+   "note": "back up through grid/toolbar",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "u",
+   "label": "六月衷曲 2.9 GB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 512,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "back up through grid/toolbar",
+   "moved": true
+  },
+  {
+   "case": "C.grid",
+   "key": "u",
+   "label": "字母 A → Z",
+   "cls": "NpNHKlakUCs- DialogButton _DialogLayout Second",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 540,
+    "y": 86,
+    "w": 152,
+    "h": 40
+   },
+   "note": "back up through grid/toolbar",
+   "moved": true
+  },
+  {
+   "case": "nav.toHeader",
+   "key": "u",
+   "label": "刷新",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 45,
+    "w": 79,
+    "h": 38
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "D.filter",
+   "key": "d",
+   "label": "button",
+   "cls": "ed-pager Panel Focusable gpfocus gpfocuswithin",
+   "painted": 0,
+   "ringSame": false,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 803,
+    "y": 94,
+    "w": 35,
+    "h": 25
+   },
+   "note": "to toolbar",
+   "moved": true
+  },
+  {
+   "case": "D.filter",
+   "key": "l",
+   "label": "字母 A → Z",
+   "cls": "NpNHKlakUCs- DialogButton _DialogLayout Second",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 540,
+    "y": 86,
+    "w": 152,
+    "h": 40
+   },
+   "note": "to first chips",
+   "moved": true
+  },
+  {
+   "case": "D.filter",
+   "key": "l",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "to first chips",
+   "moved": true
+  },
+  {
+   "case": "D.filter",
+   "key": "a",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "activate focused chip",
+   "moved": false
+  },
+  {
+   "case": "D.filter",
+   "key": "r",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "move to next chip",
+   "moved": false
+  },
+  {
+   "case": "D.filter",
+   "key": "a",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 286,
+    "y": 86,
+    "w": 246,
+    "h": 40
+   },
+   "note": "activate",
+   "moved": false
+  },
+  {
+   "case": "nav.toHeader",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "E.open",
+   "key": "d",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 285,
+    "y": 86,
+    "w": 247,
+    "h": 40
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "E.open",
+   "key": "d",
+   "label": "重试",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 778,
+    "y": 145,
+    "w": 47,
+    "h": 27
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "E.open",
+   "key": "d",
+   "label": "我在地府打麻将 已安装",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 512,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "E.open",
+   "key": "a",
+   "label": "启动游戏",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 0,
+   "ringSame": false,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 155,
+    "w": 137,
+    "h": 48
+   },
+   "note": "activate tile -> detail",
+   "moved": true
+  },
+  {
+   "case": "E.open",
+   "key": "wait",
+   "label": "detail:True",
+   "cls": "",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": null,
+   "note": "detail opened",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "r",
+   "label": "添加到 Steam",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 425,
+    "y": 155,
+    "w": 160,
+    "h": 48
+   },
+   "note": "across the action row (danger button)",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "r",
+   "label": "卸载",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 0,
+   "ringSame": false,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 595,
+    "y": 155,
+    "w": 95,
+    "h": 48
+   },
+   "note": "across the action row (danger button)",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "l",
+   "label": "添加到 Steam",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 425,
+    "y": 155,
+    "w": 160,
+    "h": 48
+   },
+   "note": "back to the primary button",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "l",
+   "label": "启动游戏",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 0,
+   "ringSame": false,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 155,
+    "w": 137,
+    "h": 48
+   },
+   "note": "back to the primary button",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "up inside detail",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "up inside detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "up inside detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "up inside detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "启动游戏",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 0,
+   "ringSame": false,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 155,
+    "w": 137,
+    "h": 48
+   },
+   "note": "down through detail",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 294,
+    "y": 259,
+    "w": 521,
+    "h": 40
+   },
+   "note": "down through detail",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "checkbox",
+   "cls": "afIqIzaVohw- kYWJ-fTvdPQ- Focusable gpfocus gp",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 761,
+    "y": 380,
+    "w": 38,
+    "h": 22
+   },
+   "note": "down through detail",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "c6070a6bbccd4a489cdef31cbe",
+   "cls": "ed-info ed-focus",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 426,
+    "w": 554,
+    "h": 37
+   },
+   "note": "down through detail",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "c6070a6bbccd4a489cdef31cbe",
+   "cls": "ed-info ed-focus",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 1,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 426,
+    "w": 554,
+    "h": 37
+   },
+   "note": "down through detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "c6070a6bbccd4a489cdef31cbe",
+   "cls": "ed-info ed-focus",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 1,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 426,
+    "w": 554,
+    "h": 37
+   },
+   "note": "down through detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "c6070a6bbccd4a489cdef31cbe",
+   "cls": "ed-info ed-focus",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 1,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 426,
+    "w": 554,
+    "h": 37
+   },
+   "note": "down through detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "c6070a6bbccd4a489cdef31cbe",
+   "cls": "ed-info ed-focus",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 1,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 426,
+    "w": 554,
+    "h": 37
+   },
+   "note": "down through detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "c6070a6bbccd4a489cdef31cbe",
+   "cls": "ed-info ed-focus",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 1,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 426,
+    "w": 554,
+    "h": 37
+   },
+   "note": "down through detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "c6070a6bbccd4a489cdef31cbe",
+   "cls": "ed-info ed-focus",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 1,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 426,
+    "w": 554,
+    "h": 37
+   },
+   "note": "down through detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "c6070a6bbccd4a489cdef31cbe",
+   "cls": "ed-info ed-focus",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 1,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 426,
+    "w": 554,
+    "h": 37
+   },
+   "note": "down through detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "c6070a6bbccd4a489cdef31cbe",
+   "cls": "ed-info ed-focus",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 1,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 278,
+    "y": 426,
+    "w": 554,
+    "h": 37
+   },
+   "note": "down through detail",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "checkbox",
+   "cls": "afIqIzaVohw- kYWJ-fTvdPQ- Focusable gpfocus gp",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 761,
+    "y": 291,
+    "w": 38,
+    "h": 22
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 294,
+    "y": 170,
+    "w": 521,
+    "h": 40
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "添加到 Steam",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 425,
+    "y": 106,
+    "w": 160,
+    "h": 48
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "back up",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "back up",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "back up",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "back up",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "back up",
+   "moved": false
+  },
+  {
+   "case": "E.detail",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "back up",
+   "moved": false
+  },
+  {
+   "case": "E.back",
+   "key": "b",
+   "label": "我在地府打麻将 已安装",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 512,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "B leaves detail",
+   "moved": true
+  },
+  {
+   "case": "E.back",
+   "key": "check",
+   "label": "我在地府打麻将 已安装",
+   "cls": "",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": null,
+   "note": "focus after back",
+   "moved": true
+  },
+  {
+   "case": "F.downloads",
+   "key": "d",
+   "label": "返回",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 16,
+    "y": 45,
+    "w": 79,
+    "h": 38
+   },
+   "note": "toolbar/empty state",
+   "moved": true
+  },
+  {
+   "case": "F.downloads",
+   "key": "d",
+   "label": "下载设置（并发 / CDN / 清理缓存）",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 302,
+    "y": 317,
+    "w": 250,
+    "h": 42
+   },
+   "note": "toolbar/empty state",
+   "moved": true
+  },
+  {
+   "case": "F.downloads",
+   "key": "u",
+   "label": "设置",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 299,
+    "y": 45,
+    "w": 83,
+    "h": 38
+   },
+   "note": "toolbar/empty state",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "checkbox",
+   "cls": "afIqIzaVohw-  Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 385,
+    "w": 38,
+    "h": 22
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "checkbox",
+   "cls": "afIqIzaVohw- kYWJ-fTvdPQ- Focusable gpfocus gp",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 385,
+    "w": 38,
+    "h": 22
+   },
+   "note": "down the whole settings page",
+   "moved": false
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "重启 Steam 刷新游戏库",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 468,
+    "y": 418,
+    "w": 194,
+    "h": 44
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "checkbox",
+   "cls": "afIqIzaVohw- kYWJ-fTvdPQ- Focusable gpfocus gp",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 385,
+    "w": 38,
+    "h": 22
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "自动（GE-Proton10-25）",
+   "cls": "NpNHKlakUCs- DialogButton _DialogLayout Second",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 422,
+    "w": 420,
+    "h": 40
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "checkbox",
+   "cls": "afIqIzaVohw- kYWJ-fTvdPQ- Focusable gpfocus gp",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 385,
+    "w": 38,
+    "h": 22
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "自动（最快，约 25~30 MB/s）",
+   "cls": "NpNHKlakUCs- DialogButton _DialogLayout Second",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 422,
+    "w": 460,
+    "h": 40
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 422,
+    "w": 460,
+    "h": 40
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "checkbox",
+   "cls": "afIqIzaVohw-  Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 385,
+    "w": 38,
+    "h": 22
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "清理下载缓存",
+   "cls": "ed-action Panel Focusable gpfocus gpfocuswithi",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 418,
+    "w": 125,
+    "h": 44
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "内置存储 · 50.1 GB 可用",
+   "cls": "NpNHKlakUCs- DialogButton _DialogLayout Second",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 422,
+    "w": 381,
+    "h": 40
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "跟随 Steam",
+   "cls": "NpNHKlakUCs- DialogButton _DialogLayout Second",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 422,
+    "w": 381,
+    "h": 40
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "input",
+   "cls": "UyZdvt4zZpI- DialogInput DialogInputPlaceholde",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 422,
+    "w": 440,
+    "h": 40
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "checkbox",
+   "cls": "afIqIzaVohw- kYWJ-fTvdPQ- Focusable gpfocus gp",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 385,
+    "w": 38,
+    "h": 22
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "游戏安装目录 按 A 复制 /home/deck/G",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 378,
+    "w": 779,
+    "h": 84
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "存档 / 兼容层 按 A 复制 /home/deck",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 378,
+    "w": 779,
+    "h": 84
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "插件数据 按 A 复制 /home/deck/hom",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 378,
+    "w": 779,
+    "h": 84
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "插件设置 按 A 复制 /home/deck/hom",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 378,
+    "w": 779,
+    "h": 84
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "导出的诊断日志 按 A 复制 /home/deck/",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 378,
+    "w": 779,
+    "h": 84
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "d",
+   "label": "Epic 登录与安装记录 按 A 复制 /home/",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 378,
+    "w": 779,
+    "h": 84
+   },
+   "note": "down the whole settings page",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "u",
+   "label": "导出的诊断日志 按 A 复制 /home/deck/",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 286,
+    "w": 779,
+    "h": 84
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "u",
+   "label": "插件设置 按 A 复制 /home/deck/hom",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 194,
+    "w": 779,
+    "h": 84
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "u",
+   "label": "插件数据 按 A 复制 /home/deck/hom",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 106,
+    "w": 779,
+    "h": 84
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "u",
+   "label": "存档 / 兼容层 按 A 复制 /home/deck",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 106,
+    "w": 779,
+    "h": 84
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "u",
+   "label": "游戏安装目录 按 A 复制 /home/deck/G",
+   "cls": "ed-loc Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 35,
+    "y": 106,
+    "w": 779,
+    "h": 84
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "G.settings",
+   "key": "u",
+   "label": "checkbox",
+   "cls": "afIqIzaVohw- kYWJ-fTvdPQ- Focusable gpfocus gp",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 759,
+    "y": 126,
+    "w": 38,
+    "h": 22
+   },
+   "note": "back up",
+   "moved": true
+  },
+  {
+   "case": "H.bumper",
+   "key": "R1",
+   "label": "游戏库",
+   "cls": "",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": null,
+   "note": "tab switch",
+   "moved": true
+  },
+  {
+   "case": "nav.toHeader",
+   "key": "u",
+   "label": "返回",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 16,
+    "y": 45,
+    "w": 79,
+    "h": 38
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "nav.toTile",
+   "key": "d",
+   "label": "全部 150",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 16,
+    "y": 89,
+    "w": 79,
+    "h": 34
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "nav.toTile",
+   "key": "d",
+   "label": "重试",
+   "cls": "ed-chip Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 778,
+    "y": 145,
+    "w": 47,
+    "h": 27
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "nav.toTile",
+   "key": "d",
+   "label": "《Evoland》传奇版 866 MB",
+   "cls": "ed-tile Panel Focusable gpfocus gpfocuswithin",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": {
+    "x": 678,
+    "y": 195,
+    "w": 162,
+    "h": 91
+   },
+   "note": "",
+   "moved": true
+  },
+  {
+   "case": "H.bumper",
+   "key": "R1",
+   "label": "漫威争锋 96.3 GB",
+   "cls": "",
+   "painted": 1,
+   "ringSame": true,
+   "leaked": 0,
+   "clipped": null,
+   "inView": true,
+   "rect": null,
+   "note": "page flip",
+   "moved": true
+  }
+ ],
+ "issues": [
+  {
+   "case": "nav.toHeader",
+   "key": "u",
+   "label": "button",
+   "problems": [
+    "painted=0",
+    "ring not on focused element"
+   ]
+  },
+  {
+   "case": "B.toolbar",
+   "key": "d",
+   "label": "button",
+   "problems": [
+    "painted=0",
+    "ring not on focused element"
+   ]
+  },
+  {
+   "case": "D.filter",
+   "key": "d",
+   "label": "button",
+   "problems": [
+    "painted=0",
+    "ring not on focused element"
+   ]
+  },
+  {
+   "case": "E.open",
+   "key": "a",
+   "label": "启动游戏",
+   "problems": [
+    "painted=0",
+    "ring not on focused element"
+   ]
+  },
+  {
+   "case": "E.detail",
+   "key": "r",
+   "label": "卸载",
+   "problems": [
+    "painted=0",
+    "ring not on focused element"
+   ]
+  },
+  {
+   "case": "E.detail",
+   "key": "l",
+   "label": "启动游戏",
+   "problems": [
+    "painted=0",
+    "ring not on focused element"
+   ]
+  },
+  {
+   "case": "E.detail",
+   "key": "d",
+   "label": "启动游戏",
+   "problems": [
+    "painted=0",
+    "ring not on focused element"
+   ]
+  }
+ ]
+}
